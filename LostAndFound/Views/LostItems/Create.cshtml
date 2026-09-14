@@ -1,0 +1,64 @@
+﻿
+@model LostAndFound.Models.LostItem
+
+@{
+    ViewData["Title"] = "Add Lost Item";
+}
+
+<h1 class="text-center">Add Lost Item</h1>
+
+<form action="Create" method="post">
+
+    <div class="mb-3">
+        <label class="form-label" asp-for="ItemName">Item Name :</label>
+        <input asp-for="ItemName"
+               class="form-control"
+               type="text"
+               placeholder="Enter Item Name" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" asp-for="Location">Location :</label>
+        <input asp-for="Location"
+               class="form-control"
+               type="text"
+               placeholder="Enter Location" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" asp-for="City">City :</label>
+        <input asp-for="City"
+               class="form-control"
+               type="text"
+               placeholder="Enter City" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" asp-for="DateReported">Date Reported :</label>
+        <input asp-for="DateReported"
+               class="form-control"
+               type="datetime-local" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" asp-for="Description">Description :</label>
+        <textarea asp-for="Description"
+                  class="form-control"
+                  placeholder="Enter Item Description"></textarea>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" asp-for="Status">Status :</label>
+
+        <select asp-for="Status" class="form-select">
+            <option value="">Choose Status</option>
+            <option value="Lost">Lost</option>
+            <option value="Found">Found</option>
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-success">
+        Save
+    </button>
+
+</form>

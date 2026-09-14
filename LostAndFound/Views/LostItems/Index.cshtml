@@ -1,0 +1,40 @@
+﻿
+@model List<LostAndFound.Models.LostItem>
+
+@{
+    ViewData["Title"] = "Lost Items";
+}
+
+<h1 class="text-center">Lost & Found</h1>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Item Name</th>
+            <th>Location</th>
+            <th>City</th>
+            <th>Date Reported</th>
+            <th>Description</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.ItemName</td>
+                <td>@item.Location</td>
+                <td>@item.City</td>
+                <td>@item.DateReported</td>
+                <td>@item.Description</td>
+                <td>@item.Status</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-action="Create" class="btn btn-success">
+    Add Lost Item
+</a>
+

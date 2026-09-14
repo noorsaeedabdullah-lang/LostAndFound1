@@ -1,0 +1,32 @@
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace LostAndFound.Models
+{
+    public class LostItem
+    {
+
+        [Key]
+        public int Id { get; set; }
+
+        [Required]
+        [StringLength(100, ErrorMessage = "Item name cannot be longer than 100 characters")]
+        public string ItemName { get; set; } = string.Empty;
+
+        [Required]
+        [StringLength(200, ErrorMessage = "Location cannot be longer than 200 characters")]
+        public string Location { get; set; } = string.Empty;
+
+        [Required]
+        [StringLength(100, ErrorMessage = "City cannot be longer than 100 characters")]
+        public string City { get; set; } = string.Empty;
+
+        [Required]
+        public DateTime DateReported { get; set; }
+
+        public string? Description { get; set; }
+
+        [Required]
+        [StringLength(50, ErrorMessage = "Status cannot be longer than 50 characters")]
+        public string Status { get; set; } = string.Empty;
+    }
+}
