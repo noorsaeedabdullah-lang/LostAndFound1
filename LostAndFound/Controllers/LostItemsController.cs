@@ -1,39 +1,150 @@
 ﻿using LostAndFound.Data;
 using LostAndFound.Models;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.EntityFrameworkCore;
 
-namespace LostAndFound.Controllers
+public class LostItemsController : Controller
 {
-    public class LostItemsController : Controller
+    private readonly AppDbContext _dbContext;
+
+    public LostItemsController(AppDbContext dbContext)
     {
-        private readonly AppDbContext _dbContext;
+        _dbContext = dbContext;
+    }
 
-        public LostItemsController(AppDbContext dbContext)
+    // INDEX
+    [HttpGet]
+    public IActionResult Index()
+    {
+        var lostItems = _dbContext.LostItems
+            .Include(l => l.Category)
+            .ToList();
+
+        return View(lostItems);
+    }
+
+    // CREATE GET
+    [HttpGet]
+    public IActionResult Create()
+    {
+        LoadCategories();
+        return View();
+    }
+
+    // CREATE POST
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public IActionResult Create(LostItem item)
+    {
+        if (!ModelState.IsValid)
         {
-            _dbContext = dbContext;
+            LoadCategories();
+            return View(item);
         }
 
-        [HttpGet]
-        public IActionResult Index()
-        {
-            List<LostItem> lostItems = _dbContext.LostItems.ToList();
+        _dbContext.LostItems.Add(item);
+        _dbContext.SaveChanges();
+        return RedirectToAction("Index");
+    }
 
-            return View(lostItems);
+    // DETAILS
+    [HttpGet]
+    public IActionResult Details(int id)
+    {
+        var item = _dbContext.LostItems
+            .Include(x => x.Category)
+            .FirstOrDefault(x => x.Id == id);
+
+        if (item == null)
+            return NotFound();
+
+        return View(item);
+    }
+
+    // EDIT GET
+    [HttpGet]
+    public IActionResult Edit(int id)
+    {
+        var item = _dbContext.LostItems.Find(id);
+
+        if (item == null)
+            return NotFound();
+
+        ViewBag.CategoryId = new SelectList(_dbContext.Categories, "Id", "Name", item.CategoryId);
+
+        return View(item);
+    }
+
+    // EDIT POST
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public IActionResult Edit(LostItem item)
+    {
+        if (!ModelState.IsValid)
+        {
+            ViewBag.CategoryId = new SelectList(_dbContext.Categories, "Id", "Name", item.CategoryId);
+            return View(item);
         }
 
-        [HttpGet]
-        public IActionResult Create()
-        {
-            return View();
-        }
+        _dbContext.LostItems.Update(item);
+        _dbContext.SaveChanges();
 
-        [HttpPost]
-        public IActionResult Create(LostItem item)
-        {
-            _dbContext.LostItems.Add(item);
-            _dbContext.SaveChanges();
+        return RedirectToAction("Index");
+    }
 
-            return RedirectToAction("Index");
-        }
+    // DELETE GET
+    [HttpGet]
+    public IActionResult Delete(int id)
+    {
+        var item = _dbContext.LostItems.FirstOrDefault(x => x.Id == id);
+
+        if (item == null)
+            return NotFound();
+
+        return View(item);
+    }
+
+    // DELETE POST
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public IActionResult DeleteConfirmed(int id)
+    {
+        var item = _dbContext.LostItems.FirstOrDefault(x => x.Id == id);
+
+        if (item == null)
+            return NotFound();
+
+        _dbContext.LostItems.Remove(item);
+        _dbContext.SaveChanges();
+
+        return RedirectToAction("Index");
+    }
+
+    // SEARCH
+    [HttpGet]
+    public IActionResult Search()
+    {
+        return View();
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public IActionResult Search(LostItem item)
+    {
+        var result = _dbContext.LostItems
+            .FirstOrDefault(x => x.City == item.City);
+
+        if (result == null)
+            return NotFound();
+
+        return RedirectToAction("Details", new { id = result.Id });
+    }
+
+    // LOAD CATEGORIES
+    private void LoadCategories()
+    {
+        var categories = _dbContext.Categories.ToList();
+        ViewBag.CategoryId = new SelectList(categories, "Id", "Name");
     }
 }

@@ -22,6 +22,24 @@ namespace LostAndFound.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("LostAndFound.Models.Category", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Categories");
+                });
+
             modelBuilder.Entity("LostAndFound.Models.LostItem", b =>
                 {
                     b.Property<int>("Id")
@@ -29,6 +47,9 @@ namespace LostAndFound.Migrations
                         .HasColumnType("int");
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int?>("CategoryId")
+                        .HasColumnType("int");
 
                     b.Property<string>("City")
                         .IsRequired()
@@ -58,7 +79,23 @@ namespace LostAndFound.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("CategoryId");
+
                     b.ToTable("LostItems");
+                });
+
+            modelBuilder.Entity("LostAndFound.Models.LostItem", b =>
+                {
+                    b.HasOne("LostAndFound.Models.Category", "Category")
+                        .WithMany("LostItems")
+                        .HasForeignKey("CategoryId");
+
+                    b.Navigation("Category");
+                });
+
+            modelBuilder.Entity("LostAndFound.Models.Category", b =>
+                {
+                    b.Navigation("LostItems");
                 });
 #pragma warning restore 612, 618
         }

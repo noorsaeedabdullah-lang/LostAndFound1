@@ -1,11 +1,9 @@
-﻿
-@model List<LostAndFound.Models.LostItem>
+﻿@model List<LostAndFound.Models.LostItem>
 
 @{
     ViewData["Title"] = "Lost Items";
 }
-
-<h1 class="text-center">Lost & Found</h1>
+<h1 class="text-center">@ViewData["Title"]</h1>
 
 <table class="table table-bordered">
     <thead>
@@ -16,6 +14,8 @@
             <th>Date Reported</th>
             <th>Description</th>
             <th>Status</th>
+            <th>Category</th>
+            <th>Actions</th> 
         </tr>
     </thead>
 
@@ -29,12 +29,16 @@
                 <td>@item.DateReported</td>
                 <td>@item.Description</td>
                 <td>@item.Status</td>
+                <td>@item.Category?.Name</td>
+
+
+                <td>
+                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-primary">Details</a>
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning">Edit</a>  
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger">Delete</a>
+                   <a asp-action="Search" class="btn btn-primary">Search</a>
+                </td>
             </tr>
         }
     </tbody>
-</table>
-
-<a asp-action="Create" class="btn btn-success">
-    Add Lost Item
-</a>
-
+</table><a asp-action="Create" class="btn btn-success">Add Lost Item</a>

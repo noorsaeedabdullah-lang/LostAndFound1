@@ -1,13 +1,10 @@
-﻿
-@model LostAndFound.Models.LostItem
+﻿@model LostAndFound.Models.LostItem
 
 @{
     ViewData["Title"] = "Add Lost Item";
 }
-
-<h1 class="text-center">Add Lost Item</h1>
-
-<form action="Create" method="post">
+<h1 class="text-center">@ViewData["Title"]</h1>
+<form asp-action="Create" method="post">
 
     <div class="mb-3">
         <label class="form-label" asp-for="ItemName">Item Name :</label>
@@ -15,6 +12,8 @@
                class="form-control"
                type="text"
                placeholder="Enter Item Name" />
+<span asp-validation-for="ItemName" class="text-danger"></span>
+
     </div>
 
     <div class="mb-3">
@@ -23,6 +22,8 @@
                class="form-control"
                type="text"
                placeholder="Enter Location" />
+<span asp-validation-for="ItemName" class="text-danger"></span>
+
     </div>
 
     <div class="mb-3">
@@ -31,6 +32,8 @@
                class="form-control"
                type="text"
                placeholder="Enter City" />
+<span asp-validation-for="ItemName" class="text-danger"></span>
+
     </div>
 
     <div class="mb-3">
@@ -38,6 +41,8 @@
         <input asp-for="DateReported"
                class="form-control"
                type="datetime-local" />
+<span asp-validation-for="ItemName" class="text-danger"></span>
+
     </div>
 
     <div class="mb-3">
@@ -45,6 +50,8 @@
         <textarea asp-for="Description"
                   class="form-control"
                   placeholder="Enter Item Description"></textarea>
+<span asp-validation-for="ItemName" class="text-danger"></span>
+
     </div>
 
     <div class="mb-3">
@@ -55,10 +62,22 @@
             <option value="Lost">Lost</option>
             <option value="Found">Found</option>
         </select>
+<span asp-validation-for="ItemName" class="text-danger"></span>
+
     </div>
+    <div class="form-group">
+        <label asp-for="CategoryId"></label>
+        <select asp-for="CategoryId" asp-items="ViewBag.CategoryId" class="form-control"></select>
+    </div>
+
+
+
 
     <button type="submit" class="btn btn-success">
         Save
     </button>
 
 </form>
+
+<a asp-action="Index" class="btn btn-secondary ">Back to Home</a>
+

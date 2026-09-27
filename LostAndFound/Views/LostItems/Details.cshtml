@@ -1,0 +1,16 @@
+﻿@model LostAndFound.Models.LostItem
+
+@{
+    ViewData["Title"] = "Item Details";
+}
+<div>
+    <h2>@Model.ItemName</h2>
+    <p><strong>Location:</strong> @Model.Location</p>
+    <p><strong>City:</strong> @Model.City</p>
+    <p><strong>Date Reported:</strong> @Model.DateReported</p>
+    <p><strong>Description:</strong> @Model.Description</p>
+    <p><strong>Status:</strong> @Model.Status</p>
+    <p><strong>Category:</strong> @Model.Category?.Name</p>
+
+</div>
+<a asp-action="Index" class="btn btn-secondary">Back to List</a>

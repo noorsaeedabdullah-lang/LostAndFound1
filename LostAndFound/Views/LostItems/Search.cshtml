@@ -1,0 +1,16 @@
+﻿@model LostAndFound.Models.LostItem
+
+<h1 class="text-center">Search Lost Item</h1>
+
+<form asp-action="Search" method="post">
+    @Html.AntiForgeryToken()
+
+    <label>City:</label>
+    <input asp-for="City" class="form-control" placeholder="Enter City" />
+
+    <br />
+
+    <button type="submit" class="btn btn-success">Search</button>
+</form>
+
+<a asp-action="Index" class="btn btn-secondary mt-3">Back to Home</a>

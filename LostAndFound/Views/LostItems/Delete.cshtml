@@ -1,0 +1,27 @@
+﻿@model LostAndFound.Models.LostItem
+@{
+
+    ViewData["Title"] = "Delete Lost Item";
+}
+
+<h2 class="text-center">Delete Confirmation</h2>
+
+<div class="alert alert-danger">
+    Are you sure you want to delete this item?
+</div>
+
+<div class="card p-3">
+    <p><strong>Item Name:</strong> @Model.ItemName</p>
+    <p><strong>Location:</strong> @Model.Location</p>
+    <p><strong>City:</strong> @Model.City</p>
+    <p><strong>Date Reported:</strong> @Model.DateReported</p>
+    <p><strong>Description:</strong> @Model.Description</p>
+    <p><strong>Status:</strong> @Model.Status</p>
+</div>
+
+<form asp-action="DeleteConfirmed" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Delete</button>
+</form>
+
+<a asp-action="Index" class="btn btn-secondary mt-3">Back to Home</a>

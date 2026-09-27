@@ -28,5 +28,9 @@ namespace LostAndFound.Models
         [Required]
         [StringLength(50, ErrorMessage = "Status cannot be longer than 50 characters")]
         public string Status { get; set; } = string.Empty;
+        // Foreign Key
+        public int? CategoryId { get; set; }
+        //Navigation Property
+        public Category? Category { get; set; }
     }
 }

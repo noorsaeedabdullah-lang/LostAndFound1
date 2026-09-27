@@ -10,5 +10,7 @@ namespace LostAndFound.Data
         {
         }
         public DbSet<LostItem> LostItems { get; set; }
+
+        public DbSet <Category> Categories { get; set; }
     }
 }
