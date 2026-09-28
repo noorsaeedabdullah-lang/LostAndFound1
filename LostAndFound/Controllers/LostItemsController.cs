@@ -29,6 +29,9 @@ public class LostItemsController : Controller
     public IActionResult Create()
     {
         LoadCategories();
+        ViewData["Locations"] =_dbContext.Locations.ToList();
+        ViewData["StatusHistories"] = _dbContext.StatusHistories.ToList();
+
         return View();
     }
 
