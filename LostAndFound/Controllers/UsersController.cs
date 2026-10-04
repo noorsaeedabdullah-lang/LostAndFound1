@@ -4,22 +4,22 @@ using Microsoft.EntityFrameworkCore;
 using LostAndFound.Models;
 using LostAndFound.Data;
 
-public class LocationsController : Controller
+public class UsersController : Controller
 {
     private readonly AppDbContext _context;
 
-    public LocationsController(AppDbContext context)
+    public UsersController(AppDbContext context)
     {
         _context = context;
     }
 
-    // GET: LOCATIONS
+    // GET: USERS
     public async Task<IActionResult> Index()    
     {
-        return View(await _context.Locations.ToListAsync());
+        return View(await _context.Users.ToListAsync());
     }
 
-    // GET: LOCATIONS/Details/5
+    // GET: USERS/Details/5
     public async Task<IActionResult> Details(int? id)
     {
         if (id == null)
@@ -27,39 +27,39 @@ public class LocationsController : Controller
             return NotFound();
         }
 
-        var location = await _context.Locations
+        var user = await _context.Users
             .FirstOrDefaultAsync(m => m.Id == id);
-        if (location == null)
+        if (user == null)
         {
             return NotFound();
         }
 
-        return View(location);
+        return View(user);
     }
 
-    // GET: LOCATIONS/Create
+    // GET: USERS/Create
     public IActionResult Create()
     {
         return View();
     }
 
-    // POST: LOCATIONS/Create
+    // POST: USERS/Create
     // To protect from overposting attacks, enable the specific properties you want to bind to.
     // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create([Bind("Id,Name,LostItems")] Location location)
+    public async Task<IActionResult> Create([Bind("Id,Name,Email,UserName,Password,LostItems")] User user)
     {
         if (ModelState.IsValid)
         {
-            _context.Add(location);
+            _context.Add(user);
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
-        return View(location);
+        return View(user);
     }
 
-    // GET: LOCATIONS/Edit/5
+    // GET: USERS/Edit/5
     public async Task<IActionResult> Edit(int? id)
     {
         if (id == null)
@@ -67,22 +67,22 @@ public class LocationsController : Controller
             return NotFound();
         }
 
-        var location = await _context.Locations.FindAsync(id);
-        if (location == null)
+        var user = await _context.Users.FindAsync(id);
+        if (user == null)
         {
             return NotFound();
         }
-        return View(location);
+        return View(user);
     }
 
-    // POST: LOCATIONS/Edit/5
+    // POST: USERS/Edit/5
     // To protect from overposting attacks, enable the specific properties you want to bind to.
     // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(int? id, [Bind("Id,Name,LostItems")] Location location)
+    public async Task<IActionResult> Edit(int? id, [Bind("Id,Name,Email,UserName,Password,LostItems")] User user)
     {
-        if (id != location.Id)
+        if (id != user.Id)
         {
             return NotFound();
         }
@@ -91,12 +91,12 @@ public class LocationsController : Controller
         {
             try
             {
-                _context.Update(location);
+                _context.Update(user);
                 await _context.SaveChangesAsync();
             }
             catch (DbUpdateConcurrencyException)
             {
-                if (!LocationExists(location.Id))
+                if (!UserExists(user.Id))
                 {
                     return NotFound();
                 }
@@ -107,10 +107,10 @@ public class LocationsController : Controller
             }
             return RedirectToAction(nameof(Index));
         }
-        return View(location);
+        return View(user);
     }
 
-    // GET: LOCATIONS/Delete/5
+    // GET: USERS/Delete/5
     public async Task<IActionResult> Delete(int? id)
     {
         if (id == null)
@@ -118,33 +118,33 @@ public class LocationsController : Controller
             return NotFound();
         }
 
-        var location = await _context.Locations
+        var user = await _context.Users
             .FirstOrDefaultAsync(m => m.Id == id);
-        if (location == null)
+        if (user == null)
         {
             return NotFound();
         }
 
-        return View(location);
+        return View(user);
     }
 
-    // POST: LOCATIONS/Delete/5
+    // POST: USERS/Delete/5
     [HttpPost, ActionName("Delete")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> DeleteConfirmed(int? id)
     {
-        var location = await _context.Locations.FindAsync(id);
-        if (location != null)
+        var user = await _context.Users.FindAsync(id);
+        if (user != null)
         {
-            _context.Locations.Remove(location);
+            _context.Users.Remove(user);
         }
 
         await _context.SaveChangesAsync();
         return RedirectToAction(nameof(Index));
     }
 
-    private bool LocationExists(int? id)
+    private bool UserExists(int? id)
     {
-        return _context.Locations.Any(e => e.Id == id);
+        return _context.Users.Any(e => e.Id == id);
     }
 }

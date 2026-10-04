@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace LostAndFound.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20260927221702_AddLocationAndStatusHistory")]
-    partial class AddLocationAndStatusHistory
+    [Migration("20261001213904_AddTagManyToMany")]
+    partial class AddTagManyToMany
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -24,21 +24,6 @@ namespace LostAndFound.Migrations
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
-
-            modelBuilder.Entity("LocationLostItem", b =>
-                {
-                    b.Property<int>("LocationsId")
-                        .HasColumnType("int");
-
-                    b.Property<int>("LostItemsId")
-                        .HasColumnType("int");
-
-                    b.HasKey("LocationsId", "LostItemsId");
-
-                    b.HasIndex("LostItemsId");
-
-                    b.ToTable("LocationLostItem");
-                });
 
             modelBuilder.Entity("LostAndFound.Models.Category", b =>
                 {
@@ -56,24 +41,6 @@ namespace LostAndFound.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Categories");
-                });
-
-            modelBuilder.Entity("LostAndFound.Models.Location", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasMaxLength(150)
-                        .HasColumnType("nvarchar(150)");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("Locations");
                 });
 
             modelBuilder.Entity("LostAndFound.Models.LostItem", b =>
@@ -120,7 +87,7 @@ namespace LostAndFound.Migrations
                     b.ToTable("LostItems");
                 });
 
-            modelBuilder.Entity("LostAndFound.Models.StatusHistory", b =>
+            modelBuilder.Entity("LostAndFound.Models.Tag", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -128,47 +95,29 @@ namespace LostAndFound.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<DateTime>("StatusDate")
-                        .HasColumnType("datetime2");
-
-                    b.Property<string>("StatusName")
+                    b.Property<string>("Name")
                         .IsRequired()
                         .HasMaxLength(150)
                         .HasColumnType("nvarchar(150)");
 
                     b.HasKey("Id");
 
-                    b.ToTable("StatusHistories");
+                    b.ToTable("Tags");
                 });
 
-            modelBuilder.Entity("LostItemStatusHistory", b =>
+            modelBuilder.Entity("LostItemTag", b =>
                 {
                     b.Property<int>("LostItemsId")
                         .HasColumnType("int");
 
-                    b.Property<int>("StatusHistoriesId")
+                    b.Property<int>("TagsId")
                         .HasColumnType("int");
 
-                    b.HasKey("LostItemsId", "StatusHistoriesId");
+                    b.HasKey("LostItemsId", "TagsId");
 
-                    b.HasIndex("StatusHistoriesId");
+                    b.HasIndex("TagsId");
 
-                    b.ToTable("LostItemStatusHistory");
-                });
-
-            modelBuilder.Entity("LocationLostItem", b =>
-                {
-                    b.HasOne("LostAndFound.Models.Location", null)
-                        .WithMany()
-                        .HasForeignKey("LocationsId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("LostAndFound.Models.LostItem", null)
-                        .WithMany()
-                        .HasForeignKey("LostItemsId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                    b.ToTable("LostItemTag");
                 });
 
             modelBuilder.Entity("LostAndFound.Models.LostItem", b =>
@@ -180,7 +129,7 @@ namespace LostAndFound.Migrations
                     b.Navigation("Category");
                 });
 
-            modelBuilder.Entity("LostItemStatusHistory", b =>
+            modelBuilder.Entity("LostItemTag", b =>
                 {
                     b.HasOne("LostAndFound.Models.LostItem", null)
                         .WithMany()
@@ -188,9 +137,9 @@ namespace LostAndFound.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("LostAndFound.Models.StatusHistory", null)
+                    b.HasOne("LostAndFound.Models.Tag", null)
                         .WithMany()
-                        .HasForeignKey("StatusHistoriesId")
+                        .HasForeignKey("TagsId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });

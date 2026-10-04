@@ -13,9 +13,9 @@ namespace LostAndFound.Data
 
         public DbSet <Category> Categories { get; set; }
 
-        public DbSet<Location> Locations { get; set; }
+        public DbSet<Tag> Tags { get; set; }
 
-        public DbSet<StatusHistory> StatusHistories { get; set; }
+        public DbSet<User> Users { get; set; }
 
     }
 }

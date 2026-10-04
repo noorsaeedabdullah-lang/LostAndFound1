@@ -1,4 +1,8 @@
 ﻿@model LostAndFound.Models.LostItem
+@{
+    var tags = ViewBag.AllTags as List<LostAndFound.Models.Tag>;
+    var assigned = ViewBag.AssignedTags as List<int>;
+}
 
 @{
     ViewData["Title"] = "Edit Lost Item";
@@ -7,6 +11,12 @@
 <h1 class="text-center">@ViewData["Title"]</h1>
 
 <form asp-action="Edit" method="post">
+
+    <div class="mb-3">
+        <label class="form-label">User :</label>
+        <input class="form-control" value="@Model.User?.Name" readonly />
+    </div>
+
 
     <div class="mb-3">
         <label asp-for="ItemName" class="form-label"></label>
@@ -50,6 +60,27 @@
         <label asp-for="CategoryId"></label>
         <select asp-for="CategoryId" asp-items="ViewBag.CategoryId" class="form-control"></select>
     </div>
+
+    <h3>Tags</h3>
+    @if (tags != null && tags.Any())
+    {
+        @foreach (var tag in tags)
+        {
+            <div class="form-check mb-2">
+                <input class="form-check-input"
+                       type="checkbox"
+                       name="tagsIds"
+                       value="@tag.Id"
+                       checked="@(assigned != null && assigned.Contains(tag.Id))" />
+                <label class="form-check-label">@tag.Name</label>
+            </div>
+        }
+    }
+    else
+    {
+        <p>No tags available.</p>
+    }
+
 
 
     <button type="submit" class="btn btn-warning">Save Changes</button>

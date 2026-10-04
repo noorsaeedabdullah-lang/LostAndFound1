@@ -8,6 +8,7 @@
 <table class="table table-bordered">
     <thead>
         <tr>
+            <th>User</th>
             <th>Item Name</th>
             <th>Location</th>
             <th>City</th>
@@ -23,6 +24,7 @@
         @foreach (var item in Model)
         {
             <tr>
+                <td>@item.User?.Name</td>
                 <td>@item.ItemName</td>
                 <td>@item.Location</td>
                 <td>@item.City</td>
@@ -33,12 +35,16 @@
 
 
                 <td>
-                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-primary">Details</a>
-                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning">Edit</a>  
-                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger">Delete</a>
-                   <a asp-action="Search" class="btn btn-primary">Search</a>
+                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info">Details</a>
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Delete</a>
+                    <a asp-action="Search" class="btn btn-sm btn-secondary">Search</a>
+                    <a asp-action="AssignTags" asp-route-id="@item.Id" class="btn btn-sm btn-primary">Assign Tags</a>
                 </td>
+
             </tr>
         }
     </tbody>
-</table><a asp-action="Create" class="btn btn-success">Add Lost Item</a>
+</table>
+
+<a asp-action="Create" class="btn btn-success">Add Lost Item</a>

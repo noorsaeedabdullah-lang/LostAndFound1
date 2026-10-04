@@ -19,6 +19,7 @@ public class LostItemsController : Controller
     {
         var lostItems = _dbContext.LostItems
             .Include(l => l.Category)
+            .Include(l => l.User)   // عرض اسم المستخدم
             .ToList();
 
         return View(lostItems);
@@ -29,25 +30,38 @@ public class LostItemsController : Controller
     public IActionResult Create()
     {
         LoadCategories();
-        ViewData["Locations"] =_dbContext.Locations.ToList();
-        ViewData["StatusHistories"] = _dbContext.StatusHistories.ToList();
-
+        ViewBag.AllTags = _dbContext.Tags.ToList();
+        ViewBag.Users = _dbContext.Users.ToList();   // تحميل المستخدمين
         return View();
     }
 
     // CREATE POST
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public IActionResult Create(LostItem item)
+    public IActionResult Create(LostItem item, List<int> tagsIds)
     {
         if (!ModelState.IsValid)
         {
             LoadCategories();
+            ViewBag.AllTags = _dbContext.Tags.ToList();
+            ViewBag.Users = _dbContext.Users.ToList();
             return View(item);
         }
 
         _dbContext.LostItems.Add(item);
         _dbContext.SaveChanges();
+
+        // إضافة التاقات
+        if (tagsIds != null && tagsIds.Any())
+        {
+            var selectedTags = _dbContext.Tags
+                .Where(t => tagsIds.Contains(t.Id))
+                .ToList();
+
+            item.Tags = selectedTags;
+            _dbContext.SaveChanges();
+        }
+
         return RedirectToAction("Index");
     }
 
@@ -57,6 +71,8 @@ public class LostItemsController : Controller
     {
         var item = _dbContext.LostItems
             .Include(x => x.Category)
+            .Include(x => x.Tags)
+            .Include(x => x.User)   // عرض صاحب البلاغ
             .FirstOrDefault(x => x.Id == id);
 
         if (item == null)
@@ -69,12 +85,17 @@ public class LostItemsController : Controller
     [HttpGet]
     public IActionResult Edit(int id)
     {
-        var item = _dbContext.LostItems.Find(id);
+        var item = _dbContext.LostItems
+            .Include(i => i.Tags)
+            .FirstOrDefault(i => i.Id == id);
 
         if (item == null)
             return NotFound();
 
-        ViewBag.CategoryId = new SelectList(_dbContext.Categories, "Id", "Name", item.CategoryId);
+        LoadCategories();
+        ViewBag.AllTags = _dbContext.Tags.ToList();
+        ViewBag.AssignedTags = item.Tags.Select(t => t.Id).ToList();
+       
 
         return View(item);
     }
@@ -82,15 +103,52 @@ public class LostItemsController : Controller
     // EDIT POST
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public IActionResult Edit(LostItem item)
+    public IActionResult Edit(int id, LostItem item, List<int> tagsIds)
     {
+        if (id != item.Id)
+            return NotFound();
+
         if (!ModelState.IsValid)
         {
-            ViewBag.CategoryId = new SelectList(_dbContext.Categories, "Id", "Name", item.CategoryId);
+            LoadCategories();
+            ViewBag.AllTags = _dbContext.Tags.ToList();
+            ViewBag.AssignedTags = tagsIds;
+            ViewBag.Users = _dbContext.Users.ToList();
             return View(item);
         }
 
-        _dbContext.LostItems.Update(item);
+        var existingItem = _dbContext.LostItems
+            .Include(i => i.Tags)
+            .FirstOrDefault(i => i.Id == id);
+
+        if (existingItem == null)
+            return NotFound();
+
+        // تحديث الخصائص الأساسية
+        existingItem.ItemName = item.ItemName;
+        existingItem.Location = item.Location;
+        existingItem.City = item.City;
+        existingItem.DateReported = item.DateReported;
+        existingItem.Description = item.Description;
+        existingItem.Status = item.Status;
+        existingItem.CategoryId = item.CategoryId;
+        
+
+        // تحديث التاقات
+        existingItem.Tags.Clear();
+
+        if (tagsIds != null && tagsIds.Any())
+        {
+            var selectedTags = _dbContext.Tags
+                .Where(t => tagsIds.Contains(t.Id))
+                .ToList();
+
+            foreach (var tag in selectedTags)
+            {
+                existingItem.Tags.Add(tag);
+            }
+        }
+
         _dbContext.SaveChanges();
 
         return RedirectToAction("Index");
@@ -100,7 +158,9 @@ public class LostItemsController : Controller
     [HttpGet]
     public IActionResult Delete(int id)
     {
-        var item = _dbContext.LostItems.FirstOrDefault(x => x.Id == id);
+        var item = _dbContext.LostItems
+            .Include(i => i.User)
+            .FirstOrDefault(x => x.Id == id);
 
         if (item == null)
             return NotFound();
@@ -150,4 +210,55 @@ public class LostItemsController : Controller
         var categories = _dbContext.Categories.ToList();
         ViewBag.CategoryId = new SelectList(categories, "Id", "Name");
     }
+
+    // ASSIGN TAGS - GET
+    [HttpGet]
+    public IActionResult AssignTags(int id)
+    {
+        var item = _dbContext.LostItems
+            .Include(i => i.Tags)
+            .FirstOrDefault(i => i.Id == id);
+
+        if (item == null)
+            return NotFound();
+
+        ViewBag.AllTags = _dbContext.Tags.ToList();
+        ViewBag.AssignedTags = item.Tags.Select(t => t.Id).ToList();
+
+        return View(item);
+    }
+
+    // ASSIGN TAGS - POST
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public IActionResult AssignTags(int id, List<int> tagsIds)
+    {
+        var item = _dbContext.LostItems
+            .Include(i => i.Tags)
+            .FirstOrDefault(i => i.Id == id);
+
+        if (item == null)
+            return NotFound();
+
+        // حذف التاقات القديمة
+        item.Tags.Clear();
+
+        // إضافة التاقات الجديدة
+        if (tagsIds != null && tagsIds.Any())
+        {
+            var selectedTags = _dbContext.Tags
+                .Where(t => tagsIds.Contains(t.Id))
+                .ToList();
+
+            foreach (var tag in selectedTags)
+            {
+                item.Tags.Add(tag);
+            }
+        }
+
+        _dbContext.SaveChanges();
+
+        return RedirectToAction("Details", new { id = item.Id });
+    }
+
 }

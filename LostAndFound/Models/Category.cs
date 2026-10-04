@@ -11,8 +11,5 @@ namespace LostAndFound.Models
         public string Name { get; set; } = string.Empty;
 
         public ICollection<LostItem> LostItems { get; set; } = new List<LostItem>();
-
-
-
     }
 }

@@ -33,9 +33,15 @@ namespace LostAndFound.Models
         //Navigation Property
         public Category? Category { get; set; }
 
-        public ICollection<Location>? Locations { get; set; }
+        public int? UserId { get; set; }
+        public User? User { get; set; }
 
-        public ICollection<StatusHistory>? StatusHistories { get; set; }
+
+        public ICollection<Tag>? Tags { get; set; }
+
+
+       
+
 
     }
 

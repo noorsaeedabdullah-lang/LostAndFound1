@@ -4,22 +4,22 @@ using Microsoft.EntityFrameworkCore;
 using LostAndFound.Models;
 using LostAndFound.Data;
 
-public class StatusHistoriesController : Controller
+public class TagsController : Controller
 {
     private readonly AppDbContext _context;
 
-    public StatusHistoriesController(AppDbContext context)
+    public TagsController(AppDbContext context)
     {
         _context = context;
     }
 
-    // GET: STATUSHISTORYS
+    // GET: TAGS
     public async Task<IActionResult> Index()    
     {
-        return View(await _context.StatusHistories.ToListAsync());
+        return View(await _context.Tags.ToListAsync());
     }
 
-    // GET: STATUSHISTORYS/Details/5
+    // GET: TAGS/Details/5
     public async Task<IActionResult> Details(int? id)
     {
         if (id == null)
@@ -27,39 +27,39 @@ public class StatusHistoriesController : Controller
             return NotFound();
         }
 
-        var statushistory = await _context.StatusHistories
+        var tag = await _context.Tags
             .FirstOrDefaultAsync(m => m.Id == id);
-        if (statushistory == null)
+        if (tag == null)
         {
             return NotFound();
         }
 
-        return View(statushistory);
+        return View(tag);
     }
 
-    // GET: STATUSHISTORYS/Create
+    // GET: TAGS/Create
     public IActionResult Create()
     {
         return View();
     }
 
-    // POST: STATUSHISTORYS/Create
+    // POST: TAGS/Create
     // To protect from overposting attacks, enable the specific properties you want to bind to.
     // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create([Bind("Id,StatusName,StatusDate,LostItems")] StatusHistory statushistory)
+    public async Task<IActionResult> Create([Bind("Id,Name,LostItems")] Tag tag)
     {
         if (ModelState.IsValid)
         {
-            _context.Add(statushistory);
+            _context.Add(tag);
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
-        return View(statushistory);
+        return View(tag);
     }
 
-    // GET: STATUSHISTORYS/Edit/5
+    // GET: TAGS/Edit/5
     public async Task<IActionResult> Edit(int? id)
     {
         if (id == null)
@@ -67,22 +67,22 @@ public class StatusHistoriesController : Controller
             return NotFound();
         }
 
-        var statushistory = await _context.StatusHistories.FindAsync(id);
-        if (statushistory == null)
+        var tag = await _context.Tags.FindAsync(id);
+        if (tag == null)
         {
             return NotFound();
         }
-        return View(statushistory);
+        return View(tag);
     }
 
-    // POST: STATUSHISTORYS/Edit/5
+    // POST: TAGS/Edit/5
     // To protect from overposting attacks, enable the specific properties you want to bind to.
     // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(int? id, [Bind("Id,StatusName,StatusDate,LostItems")] StatusHistory statushistory)
+    public async Task<IActionResult> Edit(int? id, [Bind("Id,Name,LostItems")] Tag tag)
     {
-        if (id != statushistory.Id)
+        if (id != tag.Id)
         {
             return NotFound();
         }
@@ -91,12 +91,12 @@ public class StatusHistoriesController : Controller
         {
             try
             {
-                _context.Update(statushistory);
+                _context.Update(tag);
                 await _context.SaveChangesAsync();
             }
             catch (DbUpdateConcurrencyException)
             {
-                if (!StatusHistoryExists(statushistory.Id))
+                if (!TagExists(tag.Id))
                 {
                     return NotFound();
                 }
@@ -107,10 +107,10 @@ public class StatusHistoriesController : Controller
             }
             return RedirectToAction(nameof(Index));
         }
-        return View(statushistory);
+        return View(tag);
     }
 
-    // GET: STATUSHISTORYS/Delete/5
+    // GET: TAGS/Delete/5
     public async Task<IActionResult> Delete(int? id)
     {
         if (id == null)
@@ -118,33 +118,33 @@ public class StatusHistoriesController : Controller
             return NotFound();
         }
 
-        var statushistory = await _context.StatusHistories
+        var tag = await _context.Tags
             .FirstOrDefaultAsync(m => m.Id == id);
-        if (statushistory == null)
+        if (tag == null)
         {
             return NotFound();
         }
 
-        return View(statushistory);
+        return View(tag);
     }
 
-    // POST: STATUSHISTORYS/Delete/5
+    // POST: TAGS/Delete/5
     [HttpPost, ActionName("Delete")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> DeleteConfirmed(int? id)
     {
-        var statushistory = await _context.StatusHistories.FindAsync(id);
-        if (statushistory != null)
+        var tag = await _context.Tags.FindAsync(id);
+        if (tag != null)
         {
-            _context.StatusHistories.Remove(statushistory);
+            _context.Tags.Remove(tag);
         }
 
         await _context.SaveChangesAsync();
         return RedirectToAction(nameof(Index));
     }
 
-    private bool StatusHistoryExists(int? id)
+    private bool TagExists(int? id)
     {
-        return _context.StatusHistories.Any(e => e.Id == id);
+        return _context.Tags.Any(e => e.Id == id);
     }
 }

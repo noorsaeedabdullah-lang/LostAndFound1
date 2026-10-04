@@ -1,6 +1,10 @@
 ﻿@model LostAndFound.Models.LostItem
 
 @{
+    var tags = ViewBag.AllTags as List<LostAndFound.Models.Tag>;
+}
+
+@{
     ViewData["Title"] = "Add Lost Item";
 }
 <h1 class="text-center">@ViewData["Title"]</h1>
@@ -22,7 +26,7 @@
                class="form-control"
                type="text"
                placeholder="Enter Location" />
-<span asp-validation-for="ItemName" class="text-danger"></span>
+        <span asp-validation-for="Location" class="text-danger"></span>
 
     </div>
 
@@ -32,7 +36,7 @@
                class="form-control"
                type="text"
                placeholder="Enter City" />
-<span asp-validation-for="ItemName" class="text-danger"></span>
+        <span asp-validation-for="City" class="text-danger"></span>
 
     </div>
 
@@ -41,7 +45,7 @@
         <input asp-for="DateReported"
                class="form-control"
                type="datetime-local" />
-<span asp-validation-for="ItemName" class="text-danger"></span>
+        <span asp-validation-for="DateReported" class="text-danger"></span>
 
     </div>
 
@@ -50,7 +54,7 @@
         <textarea asp-for="Description"
                   class="form-control"
                   placeholder="Enter Item Description"></textarea>
-<span asp-validation-for="ItemName" class="text-danger"></span>
+        <span asp-validation-for="Description" class="text-danger"></span>
 
     </div>
 
@@ -62,16 +66,31 @@
             <option value="Lost">Lost</option>
             <option value="Found">Found</option>
         </select>
-<span asp-validation-for="ItemName" class="text-danger"></span>
+        <span asp-validation-for="Status" class="text-danger"></span>
 
     </div>
     <div class="form-group">
         <label asp-for="CategoryId"></label>
         <select asp-for="CategoryId" asp-items="ViewBag.CategoryId" class="form-control"></select>
     </div>
-
-
-
+    <h3>Tags</h3>
+    @if (tags != null && tags.Any())
+    {
+        @foreach (var tag in tags)
+        {
+            <div class="form-check mb-2">
+                <input class="form-check-input"
+                       type="checkbox"
+                       name="tagsIds"
+                       value="@tag.Id" />
+                <label class="form-check-label">@tag.Name</label>
+            </div>
+        }
+    }
+    else
+    {
+        <p>No tags available.</p>
+    }
 
     <button type="submit" class="btn btn-success">
         Save
