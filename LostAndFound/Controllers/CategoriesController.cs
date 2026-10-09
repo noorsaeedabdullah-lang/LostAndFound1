@@ -1,7 +1,12 @@
 using LostAndFound.Data;
 using LostAndFound.Models;
+using LostAndFound.Security;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+
+
+
 
 public class CategoriesController : Controller
 {
@@ -13,6 +18,7 @@ public class CategoriesController : Controller
     }
 
     // GET: Categories
+   
     public IActionResult Index()
     {
         var categories = _context.Categories.ToList();

@@ -1,11 +1,18 @@
 ﻿using LostAndFound.Data;
 using LostAndFound.Models;
+using LostAndFound.Security;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
+using System.Security.Claims;
+
+
+
 
 public class LostItemsController : Controller
 {
+   
     private readonly AppDbContext _dbContext;
 
     public LostItemsController(AppDbContext dbContext)
@@ -14,6 +21,7 @@ public class LostItemsController : Controller
     }
 
     // INDEX
+   
     [HttpGet]
     public IActionResult Index()
     {
@@ -26,6 +34,7 @@ public class LostItemsController : Controller
     }
 
     // CREATE GET
+    [Authorize(Policy = PermissionsNames.LostItemCreate)]
     [HttpGet]
     public IActionResult Create()
     {
@@ -36,6 +45,7 @@ public class LostItemsController : Controller
     }
 
     // CREATE POST
+    [Authorize(Policy = PermissionsNames.LostItemCreate)]
     [HttpPost]
     [ValidateAntiForgeryToken]
     public IActionResult Create(LostItem item, List<int> tagsIds)
@@ -44,9 +54,13 @@ public class LostItemsController : Controller
         {
             LoadCategories();
             ViewBag.AllTags = _dbContext.Tags.ToList();
-            ViewBag.Users = _dbContext.Users.ToList();
+            //ViewBag.Users = _dbContext.Users.ToList();
             return View(item);
         }
+
+        // ربط البلاغ بالمستخدم المسجّل دخول
+        var userId = int.Parse(User.FindFirst(ClaimTypes.NameIdentifier).Value);
+        item.UserId = userId;
 
         _dbContext.LostItems.Add(item);
         _dbContext.SaveChanges();
@@ -82,6 +96,7 @@ public class LostItemsController : Controller
     }
 
     // EDIT GET
+    [Authorize(policy:PermissionsNames.LostItemEdit)]
     [HttpGet]
     public IActionResult Edit(int id)
     {
@@ -155,6 +170,7 @@ public class LostItemsController : Controller
     }
 
     // DELETE GET
+
     [HttpGet]
     public IActionResult Delete(int id)
     {

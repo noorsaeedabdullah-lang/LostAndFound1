@@ -1,11 +1,16 @@
 
+using LostAndFound.Data;
+using LostAndFound.Models;
+using LostAndFound.Security;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using LostAndFound.Models;
-using LostAndFound.Data;
 
+
+[Authorize]
 public class UsersController : Controller
 {
+    
     private readonly AppDbContext _context;
 
     public UsersController(AppDbContext context)
@@ -146,5 +151,57 @@ public class UsersController : Controller
     private bool UserExists(int? id)
     {
         return _context.Users.Any(e => e.Id == id);
+    }
+
+    [Authorize(Policy = PermissionsNames.RoleEdit)]
+    [HttpGet]
+    public IActionResult AssignRoles(int Id)
+    {
+        User? user = _context.Users.Include(u => u.Roles).FirstOrDefault(u => u.Id == Id);
+
+        if (user == null)
+        {
+            return NotFound();
+        }
+
+        List<Role> roles = _context.Roles.ToList();
+        ViewBag.AllRoles = roles;
+
+        ViewBag.AssignedRoles = user.Roles.Select(r => r.Id).ToList();
+
+        return View(user);
+    }
+
+    [Authorize(Policy = PermissionsNames.RoleEdit)]
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public IActionResult AssignRoles(int Id, List<int> RolesIds)
+    {
+        User? user = _context.Users
+            .Include(u => u.Roles)
+            .FirstOrDefault(u => u.Id == Id);
+
+        if (user == null)
+        {
+            return NotFound();
+        }
+
+        user.Roles.Clear();
+
+        if (RolesIds != null && RolesIds.Any())
+        {
+            List<Role> selectedRoles = _context.Roles
+                .Where(r => RolesIds.Contains(r.Id))
+                .ToList();
+
+            foreach (Role role in selectedRoles)
+            {
+                user.Roles.Add(role);
+            }
+        }
+
+        _context.SaveChanges();
+
+        return RedirectToAction("Index");
     }
 }

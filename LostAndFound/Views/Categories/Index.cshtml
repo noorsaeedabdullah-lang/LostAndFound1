@@ -1,3 +1,4 @@
+@using LostAndFound.Security
 @model IEnumerable<LostAndFound.Models.Category>
 
 @{
@@ -31,9 +32,21 @@
                 @Html.DisplayFor(model => item.LostItems)
             </td>
             <td>
-                <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
-                <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
-                <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+
+                    @if (User.HasClaim(PermissionsNames.ClaimType, PermissionsNames.CategoryEdit))
+                    {
+                     <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> 
+                               
+
+                    }
+                    @if (User.HasClaim(PermissionsNames.ClaimType,PermissionsNames.CategoryDelete))
+                    {
+                        <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+
+                    }
+               
+                <a asp-action="Details" asp-route-id="@item.Id">Details</a> 
+                
             </td>
         </tr>
 }

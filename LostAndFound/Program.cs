@@ -1,6 +1,7 @@
 using LostAndFound.Data;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.EntityFrameworkCore;
+using LostAndFound.Security;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -22,6 +23,15 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
         options.Cookie.HttpOnly = true;
     });
 
+builder.Services.AddAuthorization(options =>
+{
+    foreach (string permission in PermissionsNames.All)
+    {
+        options.AddPolicy(permission,
+            policy => policy.RequireClaim(
+                PermissionsNames.ClaimType, permission));
+    }
+});
 
 var app = builder.Build();
 
@@ -50,6 +60,8 @@ app.UseAuthorization();
 
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Account}/{action=Login}/{id?}");
+//pattern: "{controller=Home}/{action=Index}/{id?}");
+pattern: "{controller=Account}/{action=Login}/{id?}");
+// pattern: "{controller=Tags}/{action=Index}/{id?}");
 
 app.Run();

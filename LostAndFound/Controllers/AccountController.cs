@@ -1,6 +1,7 @@
 ﻿using LostAndFound.Data;
 using LostAndFound.Models;
 using LostAndFound.Models.ViewModels;
+using LostAndFound.Security;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
@@ -24,6 +25,9 @@ namespace LostAndFound.Controllers
         // ============================
         // LOGIN (GET)
         // ============================
+        // ============================
+        // LOGIN (GET)
+        // ============================
         [AllowAnonymous]
         [HttpGet]
         public IActionResult Login(string? returnUrl = null)
@@ -37,9 +41,6 @@ namespace LostAndFound.Controllers
             return View(new LoginViewModel());
         }
 
-        // ============================
-        // LOGIN (POST)
-        // ============================
         [AllowAnonymous]
         [HttpPost]
         [ValidateAntiForgeryToken]
@@ -51,8 +52,10 @@ namespace LostAndFound.Controllers
                 return View(model);
             }
 
-            // البحث عن المستخدم
-            var user = await _context.Users
+            // get user + roles + permissions
+            User? user = await _context.Users
+                .Include(u => u.Roles)
+                .ThenInclude(r => r.Permissions)
                 .FirstOrDefaultAsync(u => u.UserName == model.UserName);
 
             if (user == null || user.Password != model.Password)
@@ -62,22 +65,41 @@ namespace LostAndFound.Controllers
                 return View(model);
             }
 
-            
-            var claims = new List<Claim>
-            {
-                new Claim(ClaimTypes.NameIdentifier, user.Id.ToString()),
-                new Claim(ClaimTypes.Name, user.Name),
-                new Claim("Username", user.UserName)
-            };
+            List<Claim> claims = new List<Claim>
+    {
+        new Claim(ClaimTypes.NameIdentifier, user.Id.ToString()),
+        new Claim(ClaimTypes.Name, user.Name),
+        new Claim("Username", user.UserName)
+    };
 
-            var identity = new ClaimsIdentity(
+            // add roles
+            foreach (Role role in user.Roles)
+            {
+                claims.Add(new Claim(ClaimTypes.Role, role.Name));
+            }
+
+            // add permissions
+            List<string> permissions = user.Roles
+                .SelectMany(r => r.Permissions)
+                .Select(p => p.Name)
+                .Distinct()
+                .ToList();
+         
+            foreach (string perm in permissions)
+            {
+                claims.Add(new Claim(PermissionsNames.ClaimType, perm));
+            }
+
+            ClaimsIdentity identity = new ClaimsIdentity(
                 claims,
-                CookieAuthenticationDefaults.AuthenticationScheme
+                CookieAuthenticationDefaults.AuthenticationScheme,
+                ClaimTypes.Name,
+                ClaimTypes.Role
             );
 
-            var principal = new ClaimsPrincipal(identity);
+            ClaimsPrincipal principal = new ClaimsPrincipal(identity);
 
-            var authProperties = new AuthenticationProperties
+            AuthenticationProperties authProperties = new AuthenticationProperties
             {
                 IsPersistent = model.RememberMe,
                 ExpiresUtc = DateTimeOffset.UtcNow.AddMinutes(30)
@@ -96,6 +118,7 @@ namespace LostAndFound.Controllers
 
             return RedirectToAction("Index", "Home");
         }
+
 
         // ============================
         // LOGOUT

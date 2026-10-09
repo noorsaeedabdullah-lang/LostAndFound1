@@ -19,5 +19,7 @@ namespace LostAndFound.Models
 
         public ICollection<LostItem> LostItems { get; set; } = new List<LostItem>();
 
+        public ICollection<Role>? Roles { get; set; }
+
     }
 }
