@@ -11,6 +11,7 @@
         <tr>
             <th>User</th>
             <th>Item Name</th>
+            <th>Image</th>
             <th>Location</th>
             <th>City</th>
             <th>Date Reported</th>
@@ -27,6 +28,22 @@
             <tr>
                 <td>@item.User?.Name</td>
                 <td>@item.ItemName</td>
+              
+                <td>
+                    @if (!string.IsNullOrEmpty(item.ImageUrl))
+                    {
+                        <img src="@item.ImageUrl"
+                             alt="صورة الغرض"
+                             width="80"
+                             height="80"
+                             style="object-fit: cover;" />
+                    }
+                    else
+                    {
+                        <span>لا توجد صورة</span>
+                    }
+                </td>
+
                 <td>@item.Location</td>
                 <td>@item.City</td>
                 <td>@item.DateReported</td>
@@ -37,20 +54,22 @@
 
                 <td>
 
-                     @if (User.HasClaim(PermissionsNames.ClaimType, PermissionsNames.LostItemEdit))
-                    {
+                   
                     <a class="btn btn-warning" asp-action="Edit" asp-route-id="@item.Id">Edit</a>
                                
-
-                    }
                     @if (User.HasClaim(PermissionsNames.ClaimType,PermissionsNames.LostItemDelete))
                     {
                         <a class="btn btn-danger" asp-action="Delete" asp-route-id="@item.Id">Delete</a>
-
                     }
+
+                   @*  @if (User.HasClaim(PermissionsNames.ClaimType, PermissionsNames.LostItemEdit))
+                    { *@
+                        <a asp-action="AssignTags" asp-route-id="@item.Id" class="btn btn-sm btn-primary">Assign Tags</a>
+                    @* } *@
+
                     <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info">Details</a>
                     <a asp-action="Search" class="btn btn-sm btn-secondary">Search</a>
-                    <a asp-action="AssignTags" asp-route-id="@item.Id" class="btn btn-sm btn-primary">Assign Tags</a>
+                   
                 </td>
 
             </tr>
@@ -58,4 +77,8 @@
     </tbody>
 </table>
 
-<a asp-action="Create" class="btn btn-success">Add Lost Item</a>
+@if (User.HasClaim(PermissionsNames.ClaimType, PermissionsNames.LostItemCreate))
+{
+    <a asp-action="Create" class="btn btn-success">Add Lost Item</a>
+}
+

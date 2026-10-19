@@ -1,6 +1,111 @@
-﻿﻿
-    @{
-        ViewData["Title"] = "MyAccess";
-    }
+﻿@using System.Security.Claims
+@using LostAndFound.Security
 
-<h1>MyAccess</h1>
+@{
+    ViewData["Title"] = "My Access";
+
+
+// استخراج أدوار المستخدم الحالي
+var roles = User.Claims
+    .Where(c => c.Type == ClaimTypes.Role)
+    .Select(c => c.Value)
+    .Distinct()
+    .ToList();
+
+    // استخراج الصلاحيات الموجودة في Claims المستخدم
+    var permissions = User.Claims
+        .Where(c => c.Type == PermissionsNames.ClaimType)
+        .Select(c => c.Value)
+        .Distinct()
+        .ToList();
+
+
+}
+
+<h1>@User.Identity?.Name - My Access</h1>
+
+<hr />
+
+<h3>Roles - الأدوار</h3>
+
+@if (roles.Any())
+{
+    <ul>
+        @foreach (var role in roles)
+        {
+            <li>@role</li>
+        }
+    </ul>
+}
+else
+{
+
+    <p>No Role Assigned</p>
+}
+
+<hr />
+
+<h3>Permissions - الصلاحيات الحالية</h3>
+
+@if (permissions.Any())
+{
+    <ul>
+        @foreach (var permission in permissions)
+        {
+            <li>@permission</li>
+        }
+    </ul>
+}
+else
+{
+
+    <p>No Permission Assigned</p>
+}
+
+<hr />
+
+<h3>Permission Status - حالة جميع الصلاحيات</h3>
+
+<p>
+    يوضح الجدول التالي هل الصلاحية موجودة ضمن Claims المستخدم الحالي.
+</p>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Permission Name</th>
+            <th>Has Permission?</th>
+        </tr>
+    </thead>
+
+    ```
+    <tbody>
+        @foreach (string permission in PermissionsNames.All)
+        {
+            bool hasPermission = User.HasClaim(
+                PermissionsNames.ClaimType,
+                permission
+            );
+
+            <tr>
+                <td>@permission</td>
+                <td>
+                    @if (hasPermission)
+                    {
+                        <span class="text-success">
+                            True - يمتلك الصلاحية
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="text-danger">
+                            False - لا يمتلك الصلاحية
+                        </span>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+   
+
+</table>

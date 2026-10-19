@@ -8,7 +8,7 @@
     ViewData["Title"] = "Add Lost Item";
 }
 <h1 class="text-center">@ViewData["Title"]</h1>
-<form asp-action="Create" method="post">
+<form asp-action="Create" method="post" enctype="multipart/form-data">
 
     <div class="mb-3">
         <label class="form-label" asp-for="ItemName">Item Name :</label>
@@ -69,6 +69,12 @@
         <span asp-validation-for="Status" class="text-danger"></span>
 
     </div>
+    <div class="form-group">
+        <label for="image" class="control-label">صورة الغرض المفقود</label>
+        <input type="file" id="image" name="image" class="form-control" accept="image/*" />
+    </div>
+
+
     <div class="form-group">
         <label asp-for="CategoryId"></label>
         <select asp-for="CategoryId" asp-items="ViewBag.CategoryId" class="form-control"></select>

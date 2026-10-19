@@ -1,38 +1,36 @@
-
-using LostAndFound.Data;
 using LostAndFound.Models;
+using LostAndFound.Repositories.Base;
+using LostAndFound.Security;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-
-
-
 
 public class PermissionsController : Controller
 {
-    private readonly AppDbContext _context;
+    private readonly IRepository<Permission> _permissionRepository;
 
-    public PermissionsController(AppDbContext context)
+
+public PermissionsController(IRepository<Permission> permissionRepository)
     {
-        _context = context;
+        _permissionRepository = permissionRepository;
     }
 
-    // GET: PERMISSIONS/////
-    public async Task<IActionResult> Index()    
+    // GET: PERMISSIONS
+    public IActionResult Index()
     {
-        return View(await _context.Permissions.ToListAsync());
+        var permissions = _permissionRepository.GetAll();
+        return View(permissions);
     }
 
     // GET: PERMISSIONS/Details/5
-    public async Task<IActionResult> Details(int? id)
+    public IActionResult Details(int? id)
     {
         if (id == null)
         {
             return NotFound();
         }
 
-        var permission = await _context.Permissions
-            .FirstOrDefaultAsync(m => m.Id == id);
+        var permission = _permissionRepository.GetById(id.Value);
+
         if (permission == null)
         {
             return NotFound();
@@ -42,88 +40,91 @@ public class PermissionsController : Controller
     }
 
     // GET: PERMISSIONS/Create
+    [Authorize(Policy = PermissionsNames.PermissionCreate)]
+    [HttpGet]
     public IActionResult Create()
     {
         return View();
     }
 
     // POST: PERMISSIONS/Create
-    // To protect from overposting attacks, enable the specific properties you want to bind to.
-    // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+    [Authorize(Policy = PermissionsNames.PermissionCreate)]
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create([Bind("Id,Name,Roles")] Permission permission)
+    public IActionResult Create([Bind("Name")] Permission permission)
     {
-        if (ModelState.IsValid)
+        if (!ModelState.IsValid)
         {
-            _context.Add(permission);
-            await _context.SaveChangesAsync();
-            return RedirectToAction(nameof(Index));
+            return View(permission);
         }
-        return View(permission);
+
+        _permissionRepository.Add(permission);
+
+        return RedirectToAction(nameof(Index));
     }
 
     // GET: PERMISSIONS/Edit/5
-    public async Task<IActionResult> Edit(int? id)
+    [Authorize(Policy = PermissionsNames.PermissionEdit)]
+    [HttpGet]
+    public IActionResult Edit(int? id)
     {
         if (id == null)
         {
             return NotFound();
         }
 
-        var permission = await _context.Permissions.FindAsync(id);
+        var permission = _permissionRepository.GetById(id.Value);
+
         if (permission == null)
         {
             return NotFound();
         }
+
         return View(permission);
     }
 
     // POST: PERMISSIONS/Edit/5
-    // To protect from overposting attacks, enable the specific properties you want to bind to.
-    // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+    [Authorize(Policy = PermissionsNames.PermissionEdit)]
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(int? id, [Bind("Id,Name,Roles")] Permission permission)
+    public IActionResult Edit(int? id, [Bind("Id,Name")] Permission permission)
     {
-        if (id != permission.Id)
+        if (id == null || id != permission.Id)
         {
             return NotFound();
         }
 
-        if (ModelState.IsValid)
+        if (!ModelState.IsValid)
         {
-            try
-            {
-                _context.Update(permission);
-                await _context.SaveChangesAsync();
-            }
-            catch (DbUpdateConcurrencyException)
-            {
-                if (!PermissionExists(permission.Id))
-                {
-                    return NotFound();
-                }
-                else
-                {
-                    throw;
-                }
-            }
-            return RedirectToAction(nameof(Index));
+            return View(permission);
         }
-        return View(permission);
+
+        var existingPermission = _permissionRepository.GetById(id.Value);
+
+        if (existingPermission == null)
+        {
+            return NotFound();
+        }
+
+        existingPermission.Name = permission.Name;
+
+        _permissionRepository.Update(existingPermission);
+
+        return RedirectToAction(nameof(Index));
     }
 
     // GET: PERMISSIONS/Delete/5
-    public async Task<IActionResult> Delete(int? id)
+    [Authorize(Policy = PermissionsNames.PermissionDelete)]
+    [HttpGet]
+    public IActionResult Delete(int? id)
     {
         if (id == null)
         {
             return NotFound();
         }
 
-        var permission = await _context.Permissions
-            .FirstOrDefaultAsync(m => m.Id == id);
+        var permission = _permissionRepository.GetById(id.Value);
+
         if (permission == null)
         {
             return NotFound();
@@ -133,22 +134,27 @@ public class PermissionsController : Controller
     }
 
     // POST: PERMISSIONS/Delete/5
+    [Authorize(Policy = PermissionsNames.PermissionDelete)]
     [HttpPost, ActionName("Delete")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> DeleteConfirmed(int? id)
+    public IActionResult DeleteConfirmed(int? id)
     {
-        var permission = await _context.Permissions.FindAsync(id);
-        if (permission != null)
+        if (id == null)
         {
-            _context.Permissions.Remove(permission);
+            return NotFound();
         }
 
-        await _context.SaveChangesAsync();
+        var permission = _permissionRepository.GetById(id.Value);
+
+        if (permission == null)
+        {
+            return NotFound();
+        }
+
+        _permissionRepository.Delete(permission);
+
         return RedirectToAction(nameof(Index));
     }
 
-    private bool PermissionExists(int? id)
-    {
-        return _context.Permissions.Any(e => e.Id == id);
-    }
+
 }

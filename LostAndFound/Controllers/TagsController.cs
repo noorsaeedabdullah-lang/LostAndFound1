@@ -1,38 +1,42 @@
 
-using LostAndFound.Data;
+
 using LostAndFound.Models;
+using LostAndFound.Repositories.Base;
+using LostAndFound.Security;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
+
 
 
 
 
 public class TagsController : Controller
 {
-    private readonly AppDbContext _context;
-
-    public TagsController(AppDbContext context)
+    //private readonly AppDbContext _context;
+    private readonly IRepository<Tag> _tagRepository;
+    public TagsController(IRepository<Tag> tagRepository)
     {
-        _context = context;
+        // _context = context;
+        _tagRepository = tagRepository;
+
     }
 
     // GET: TAGS
-    public async Task<IActionResult> Index()    
+    public IActionResult Index()    
     {
-        return View(await _context.Tags.ToListAsync());
+        var tags = _tagRepository.GetAll();
+        return View(tags);
     }
 
     // GET: TAGS/Details/5
-    public async Task<IActionResult> Details(int? id)
+    public IActionResult Details(int? id)
     {
         if (id == null)
         {
             return NotFound();
         }
 
-        var tag = await _context.Tags
-            .FirstOrDefaultAsync(m => m.Id == id);
+        var tag = _tagRepository.GetById(id.Value);
         if (tag == null)
         {
             return NotFound();
@@ -42,6 +46,8 @@ public class TagsController : Controller
     }
 
     // GET: TAGS/Create
+    [Authorize(Policy = PermissionsNames.TagCreate)]
+    [HttpGet]
     public IActionResult Create()
     {
         return View();
@@ -50,28 +56,35 @@ public class TagsController : Controller
     // POST: TAGS/Create
     // To protect from overposting attacks, enable the specific properties you want to bind to.
     // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+    [Authorize(Policy = PermissionsNames.TagCreate)]
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create([Bind("Id,Name,LostItems")] Tag tag)
+    public IActionResult Create([Bind("Name")] Tag tag)
     {
-        if (ModelState.IsValid)
+        if (!ModelState.IsValid)
         {
-            _context.Add(tag);
-            await _context.SaveChangesAsync();
-            return RedirectToAction(nameof(Index));
+            return View(tag);
         }
-        return View(tag);
-    }
+
+
+_tagRepository.Add(tag);
+
+        return RedirectToAction(nameof(Index));
+
+
+}
+
 
     // GET: TAGS/Edit/5
-    public async Task<IActionResult> Edit(int? id)
+    [Authorize(Policy = PermissionsNames.TagEdit)]
+    public IActionResult Edit(int? id)
     {
         if (id == null)
         {
             return NotFound();
         }
 
-        var tag = await _context.Tags.FindAsync(id);
+        var tag = _tagRepository.GetById(id.Value);
         if (tag == null)
         {
             return NotFound();
@@ -82,48 +95,42 @@ public class TagsController : Controller
     // POST: TAGS/Edit/5
     // To protect from overposting attacks, enable the specific properties you want to bind to.
     // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+    [Authorize(Policy = PermissionsNames.TagEdit)]
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(int? id, [Bind("Id,Name,LostItems")] Tag tag)
+    public IActionResult Edit(int? id, [Bind("Id,Name")] Tag tag)
     {
-        if (id != tag.Id)
-        {
-            return NotFound();
+        if (id == null || id != tag.Id)
+        { 
+            return NotFound(); 
         }
 
-        if (ModelState.IsValid)
-        {
-            try
-            {
-                _context.Update(tag);
-                await _context.SaveChangesAsync();
-            }
-            catch (DbUpdateConcurrencyException)
-            {
-                if (!TagExists(tag.Id))
-                {
-                    return NotFound();
-                }
-                else
-                {
-                    throw;
-                }
-            }
-            return RedirectToAction(nameof(Index));
+        if (!ModelState.IsValid)
+        { 
+            return View(tag);
         }
-        return View(tag);
+        var existingTag = _tagRepository.GetById(id.Value); 
+        if (existingTag == null) 
+        { 
+            return NotFound(); 
+        }
+        existingTag.Name = tag.Name;
+
+        _tagRepository.Update(existingTag); 
+        return RedirectToAction(nameof(Index));
     }
 
     // GET: TAGS/Delete/5
-    public async Task<IActionResult> Delete(int? id)
+    [Authorize(Policy = PermissionsNames.TagDelete)]
+    public  IActionResult Delete(int? id)
     {
         if (id == null)
         {
             return NotFound();
         }
 
-        var tag = await _context.Tags
-            .FirstOrDefaultAsync(m => m.Id == id);
+        var tag = _tagRepository.GetById(id.Value);
+
         if (tag == null)
         {
             return NotFound();
@@ -133,22 +140,24 @@ public class TagsController : Controller
     }
 
     // POST: TAGS/Delete/5
+    [Authorize(Policy = PermissionsNames.TagDelete)]
     [HttpPost, ActionName("Delete")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> DeleteConfirmed(int? id)
+    public IActionResult DeleteConfirmed(int? id)
     {
-        var tag = await _context.Tags.FindAsync(id);
-        if (tag != null)
-        {
-            _context.Tags.Remove(tag);
+        if (id == null) 
+        { 
+            return NotFound(); 
         }
-
-        await _context.SaveChangesAsync();
+        var tag = _tagRepository.GetById(id.Value); 
+        if (tag == null) 
+        { 
+            return NotFound();
+        }
+        _tagRepository.Delete(tag);
+        
         return RedirectToAction(nameof(Index));
     }
 
-    private bool TagExists(int? id)
-    {
-        return _context.Tags.Any(e => e.Id == id);
-    }
+  
 }

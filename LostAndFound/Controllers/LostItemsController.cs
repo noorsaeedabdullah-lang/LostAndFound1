@@ -1,34 +1,53 @@
-﻿using LostAndFound.Data;
+﻿
 using LostAndFound.Models;
+using LostAndFound.Repositories.Base;
 using LostAndFound.Security;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
-using Microsoft.EntityFrameworkCore;
 using System.Security.Claims;
+using LostAndFound.Repositories.LostItems;
+using LostAndFound.Services;
+
 
 
 
 
 public class LostItemsController : Controller
 {
-   
-    private readonly AppDbContext _dbContext;
 
-    public LostItemsController(AppDbContext dbContext)
+    //  private readonly AppDbContext _dbContext;
+
+    private readonly ILostItemRepository _lostItemRepository;
+    private readonly IRepository<Category> _categoryRepository;
+    private readonly IRepository<Tag> _tagRepository;
+    private readonly IRepository<User> _userRepository;
+    private readonly ImageService _imageService;
+
+    public LostItemsController(ILostItemRepository lostItemRepository , 
+                               IRepository<Category> categoryRepository,
+                               IRepository<Tag> tagRepository, 
+                               IRepository<User> userRepository,
+                               ImageService imageService)
     {
-        _dbContext = dbContext;
+         _lostItemRepository = lostItemRepository;
+         _categoryRepository = categoryRepository; 
+         _tagRepository = tagRepository; 
+         _userRepository = userRepository;
+        _imageService = imageService;
+
     }
 
+
     // INDEX
-   
+
     [HttpGet]
     public IActionResult Index()
     {
-        var lostItems = _dbContext.LostItems
-            .Include(l => l.Category)
-            .Include(l => l.User)   // عرض اسم المستخدم
-            .ToList();
+        var lostItems = _lostItemRepository.GetAllLostItemsWithCategoryAndUser().ToList();
+
+        //.Include(l => l.User)   // عرض اسم المستخدم
+        //.ToList();
 
         return View(lostItems);
     }
@@ -39,8 +58,8 @@ public class LostItemsController : Controller
     public IActionResult Create()
     {
         LoadCategories();
-        ViewBag.AllTags = _dbContext.Tags.ToList();
-        ViewBag.Users = _dbContext.Users.ToList();   // تحميل المستخدمين
+        ViewBag.AllTags = _tagRepository.GetAll().ToList();
+        ViewBag.Users = _userRepository.GetAll().ToList();  // تحميل المستخدمين
         return View();
     }
 
@@ -48,74 +67,102 @@ public class LostItemsController : Controller
     [Authorize(Policy = PermissionsNames.LostItemCreate)]
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public IActionResult Create(LostItem item, List<int> tagsIds)
+    public async Task<IActionResult> Create(
+        LostItem item,
+        List<int> tagsIds,
+        IFormFile? image)
     {
         if (!ModelState.IsValid)
         {
             LoadCategories();
-            ViewBag.AllTags = _dbContext.Tags.ToList();
-            //ViewBag.Users = _dbContext.Users.ToList();
+            ViewBag.AllTags = _tagRepository.GetAll().ToList();
+            ViewBag.Users = _userRepository.GetAll().ToList();
+
             return View(item);
         }
 
-        // ربط البلاغ بالمستخدم المسجّل دخول
-        var userId = int.Parse(User.FindFirst(ClaimTypes.NameIdentifier).Value);
-        item.UserId = userId;
+        var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier);
 
-        _dbContext.LostItems.Add(item);
-        _dbContext.SaveChanges();
-
-        // إضافة التاقات
-        if (tagsIds != null && tagsIds.Any())
+        if (userIdClaim == null ||
+            !int.TryParse(userIdClaim.Value, out int userId))
         {
-            var selectedTags = _dbContext.Tags
-                .Where(t => tagsIds.Contains(t.Id))
-                .ToList();
-
-            item.Tags = selectedTags;
-            _dbContext.SaveChanges();
+            return Forbid();
         }
 
-        return RedirectToAction("Index");
+        string? savedImageUrl = null;
+
+        try
+        {
+            if (image != null && image.Length > 0)
+            {
+                savedImageUrl = await _imageService.SaveImageAsync(image);
+                item.ImageUrl = savedImageUrl;
+            }
+
+            _lostItemRepository.CreateWithTags(item, tagsIds, userId);
+
+            return RedirectToAction(nameof(Index));
+        }
+        catch (InvalidOperationException ex)
+        {
+            // حذف الصورة التي حُفظت إذا فشلت العملية اللاحقة.
+            if (savedImageUrl != null)
+            {
+                _imageService.DeleteImage(savedImageUrl);
+            }
+
+            ModelState.AddModelError("image", ex.Message);
+
+            LoadCategories();
+            ViewBag.AllTags = _tagRepository.GetAll().ToList();
+            ViewBag.Users = _userRepository.GetAll().ToList();
+
+            return View(item);
+        }
+        catch
+        {
+            if (savedImageUrl != null)
+            {
+                _imageService.DeleteImage(savedImageUrl);
+            }
+
+            throw;
+        }
     }
 
-    // DETAILS
+
     [HttpGet]
     public IActionResult Details(int id)
     {
-        var item = _dbContext.LostItems
-            .Include(x => x.Category)
-            .Include(x => x.Tags)
-            .Include(x => x.User)   // عرض صاحب البلاغ
-            .FirstOrDefault(x => x.Id == id);
+        var item = _lostItemRepository.GetDetailsById(id);
 
         if (item == null)
+        {
             return NotFound();
+        }
 
         return View(item);
     }
 
     // EDIT GET
-    [Authorize(policy:PermissionsNames.LostItemEdit)]
+    [Authorize(Policy = PermissionsNames.LostItemEdit)]
     [HttpGet]
     public IActionResult Edit(int id)
     {
-        var item = _dbContext.LostItems
-            .Include(i => i.Tags)
-            .FirstOrDefault(i => i.Id == id);
-
+        var item = _lostItemRepository.GetWithTagsById(id);
+          
         if (item == null)
             return NotFound();
 
         LoadCategories();
-        ViewBag.AllTags = _dbContext.Tags.ToList();
-        ViewBag.AssignedTags = item.Tags.Select(t => t.Id).ToList();
-       
-
+        ViewBag.AllTags = _tagRepository.GetAll().ToList();
+        ViewBag.AssignedTags = item.Tags?.Select(t => t.Id)
+                                         .ToList() ?? new List<int>() ;
         return View(item);
     }
 
     // EDIT POST
+    [Authorize(Policy = PermissionsNames.LostItemEdit)]
     [HttpPost]
     [ValidateAntiForgeryToken]
     public IActionResult Edit(int id, LostItem item, List<int> tagsIds)
@@ -126,78 +173,51 @@ public class LostItemsController : Controller
         if (!ModelState.IsValid)
         {
             LoadCategories();
-            ViewBag.AllTags = _dbContext.Tags.ToList();
-            ViewBag.AssignedTags = tagsIds;
-            ViewBag.Users = _dbContext.Users.ToList();
+            ViewBag.AllTags = _tagRepository.GetAll().ToList();
+            ViewBag.AssignedTags = tagsIds ?? new List<int>();
+            ViewBag.Users = _userRepository.GetAll().ToList();
             return View(item);
         }
+        bool updated = _lostItemRepository.UpdateWithTags(id, item, tagsIds);
 
-        var existingItem = _dbContext.LostItems
-            .Include(i => i.Tags)
-            .FirstOrDefault(i => i.Id == id);
-
-        if (existingItem == null)
-            return NotFound();
-
-        // تحديث الخصائص الأساسية
-        existingItem.ItemName = item.ItemName;
-        existingItem.Location = item.Location;
-        existingItem.City = item.City;
-        existingItem.DateReported = item.DateReported;
-        existingItem.Description = item.Description;
-        existingItem.Status = item.Status;
-        existingItem.CategoryId = item.CategoryId;
-        
-
-        // تحديث التاقات
-        existingItem.Tags.Clear();
-
-        if (tagsIds != null && tagsIds.Any())
+        if (!updated)
         {
-            var selectedTags = _dbContext.Tags
-                .Where(t => tagsIds.Contains(t.Id))
-                .ToList();
-
-            foreach (var tag in selectedTags)
-            {
-                existingItem.Tags.Add(tag);
-            }
+            return NotFound();
         }
 
-        _dbContext.SaveChanges();
+        return RedirectToAction(nameof(Index));
 
-        return RedirectToAction("Index");
     }
 
     // DELETE GET
-
+    [Authorize(Policy = PermissionsNames.LostItemDelete)]
     [HttpGet]
     public IActionResult Delete(int id)
     {
-        var item = _dbContext.LostItems
-            .Include(i => i.User)
-            .FirstOrDefault(x => x.Id == id);
-
+        var item = _lostItemRepository.GetWithUserById(id);
         if (item == null)
+        {
             return NotFound();
+        }
 
         return View(item);
     }
 
     // DELETE POST
-    [HttpPost]
+    [Authorize(Policy = PermissionsNames.LostItemDelete)]
+    [HttpPost, ActionName("Delete")]
     [ValidateAntiForgeryToken]
     public IActionResult DeleteConfirmed(int id)
     {
-        var item = _dbContext.LostItems.FirstOrDefault(x => x.Id == id);
+        bool deleted = _lostItemRepository.DeleteById(id);
 
-        if (item == null)
+        if (!deleted)
+        {
             return NotFound();
+        }
 
-        _dbContext.LostItems.Remove(item);
-        _dbContext.SaveChanges();
+        return RedirectToAction(nameof(Index));
 
-        return RedirectToAction("Index");
     }
 
     // SEARCH
@@ -211,70 +231,58 @@ public class LostItemsController : Controller
     [ValidateAntiForgeryToken]
     public IActionResult Search(LostItem item)
     {
-        var result = _dbContext.LostItems
-            .FirstOrDefault(x => x.City == item.City);
+        var result = _lostItemRepository.GetByCity(item.City);
 
         if (result == null)
+        {
             return NotFound();
+        }
+           
 
-        return RedirectToAction("Details", new { id = result.Id });
+        return RedirectToAction(nameof(Details), new { id = result.Id });
     }
 
     // LOAD CATEGORIES
     private void LoadCategories()
     {
-        var categories = _dbContext.Categories.ToList();
+        var categories = _categoryRepository.GetAll();
         ViewBag.CategoryId = new SelectList(categories, "Id", "Name");
     }
 
     // ASSIGN TAGS - GET
+    [Authorize(Policy = PermissionsNames.LostItemAssignTags)]
     [HttpGet]
     public IActionResult AssignTags(int id)
     {
-        var item = _dbContext.LostItems
-            .Include(i => i.Tags)
-            .FirstOrDefault(i => i.Id == id);
+        var item = _lostItemRepository.GetWithTagsById(id);
 
         if (item == null)
+        {
             return NotFound();
+        }
+           
 
-        ViewBag.AllTags = _dbContext.Tags.ToList();
-        ViewBag.AssignedTags = item.Tags.Select(t => t.Id).ToList();
+        ViewBag.AllTags = _tagRepository.GetAll().ToList();
+        ViewBag.AssignedTags = item.Tags?.Select(t => t.Id).ToList() ?? new List<int>();
 
         return View(item);
     }
 
     // ASSIGN TAGS - POST
+    [Authorize(Policy = PermissionsNames.LostItemAssignTags)]
     [HttpPost]
     [ValidateAntiForgeryToken]
     public IActionResult AssignTags(int id, List<int> tagsIds)
     {
-        var item = _dbContext.LostItems
-            .Include(i => i.Tags)
-            .FirstOrDefault(i => i.Id == id);
+        bool assigned = _lostItemRepository.AssignTags(id, tagsIds);
 
-        if (item == null)
-            return NotFound();
-
-        // حذف التاقات القديمة
-        item.Tags.Clear();
-
-        // إضافة التاقات الجديدة
-        if (tagsIds != null && tagsIds.Any())
+        if (!assigned)
         {
-            var selectedTags = _dbContext.Tags
-                .Where(t => tagsIds.Contains(t.Id))
-                .ToList();
-
-            foreach (var tag in selectedTags)
-            {
-                item.Tags.Add(tag);
-            }
+            return NotFound();
         }
 
-        _dbContext.SaveChanges();
+        return RedirectToAction(nameof(Details), new { id });
 
-        return RedirectToAction("Details", new { id = item.Id });
     }
 
 }

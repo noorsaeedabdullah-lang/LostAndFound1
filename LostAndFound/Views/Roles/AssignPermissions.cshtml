@@ -10,7 +10,7 @@
 <h2>@Model.Name Permissions : </h2>
 
 <form asp-action="AssignPermissions" method="post">
-    <input type="hidden" name="Id" value="@Model.Id" />
+    <input type="hidden" name="id" value="@Model.Id" />
     @foreach (var permission in permissions)
     {
         <div class="form-check mb-2">

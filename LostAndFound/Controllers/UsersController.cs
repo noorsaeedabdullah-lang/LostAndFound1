@@ -1,39 +1,41 @@
-
-using LostAndFound.Data;
 using LostAndFound.Models;
+using LostAndFound.Repositories.Base;
+using LostAndFound.Repositories.Users;
 using LostAndFound.Security;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 
-
-[Authorize]
+[Authorize(Roles = "Admin")]
 public class UsersController : Controller
 {
-    
-    private readonly AppDbContext _context;
+    private readonly IRepository<User> _userRepository;
+    private readonly IUserRepository _specificUserRepository;
 
-    public UsersController(AppDbContext context)
+public UsersController(
+    IRepository<User> userRepository,
+    IUserRepository specificUserRepository)
     {
-        _context = context;
+        _userRepository = userRepository;
+        _specificUserRepository = specificUserRepository;
     }
 
-    // GET: USERS
-    public async Task<IActionResult> Index()    
+    // GET: Users
+    public IActionResult Index()
     {
-        return View(await _context.Users.ToListAsync());
+        var users = _userRepository.GetAll();
+        return View(users);
     }
 
-    // GET: USERS/Details/5
-    public async Task<IActionResult> Details(int? id)
+    // GET: Users/Details/5
+    public IActionResult Details(int? id)
     {
         if (id == null)
         {
             return NotFound();
         }
 
-        var user = await _context.Users
-            .FirstOrDefaultAsync(m => m.Id == id);
+        var user = _userRepository.GetById(id.Value);
+
         if (user == null)
         {
             return NotFound();
@@ -42,166 +44,165 @@ public class UsersController : Controller
         return View(user);
     }
 
-    // GET: USERS/Create
+    // GET: Users/Create
+    [Authorize(Policy = PermissionsNames.UserCreate)]
+    [HttpGet]
     public IActionResult Create()
     {
         return View();
     }
 
-    // POST: USERS/Create
-    // To protect from overposting attacks, enable the specific properties you want to bind to.
-    // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+    // POST: Users/Create
+    [Authorize(Policy = PermissionsNames.UserCreate)]
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create([Bind("Id,Name,Email,UserName,Password,LostItems")] User user)
+    public IActionResult Create([Bind("Name,Email,UserName,Password")] User user)
     {
-        if (ModelState.IsValid)
+        if (!ModelState.IsValid)
         {
-            _context.Add(user);
-            await _context.SaveChangesAsync();
-            return RedirectToAction(nameof(Index));
-        }
-        return View(user);
-    }
-
-    // GET: USERS/Edit/5
-    public async Task<IActionResult> Edit(int? id)
-    {
-        if (id == null)
-        {
-            return NotFound();
+            return View(user);
         }
 
-        var user = await _context.Users.FindAsync(id);
-        if (user == null)
-        {
-            return NotFound();
-        }
-        return View(user);
-    }
+        _userRepository.Add(user);
 
-    // POST: USERS/Edit/5
-    // To protect from overposting attacks, enable the specific properties you want to bind to.
-    // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
-    [HttpPost]
-    [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(int? id, [Bind("Id,Name,Email,UserName,Password,LostItems")] User user)
-    {
-        if (id != user.Id)
-        {
-            return NotFound();
-        }
-
-        if (ModelState.IsValid)
-        {
-            try
-            {
-                _context.Update(user);
-                await _context.SaveChangesAsync();
-            }
-            catch (DbUpdateConcurrencyException)
-            {
-                if (!UserExists(user.Id))
-                {
-                    return NotFound();
-                }
-                else
-                {
-                    throw;
-                }
-            }
-            return RedirectToAction(nameof(Index));
-        }
-        return View(user);
-    }
-
-    // GET: USERS/Delete/5
-    public async Task<IActionResult> Delete(int? id)
-    {
-        if (id == null)
-        {
-            return NotFound();
-        }
-
-        var user = await _context.Users
-            .FirstOrDefaultAsync(m => m.Id == id);
-        if (user == null)
-        {
-            return NotFound();
-        }
-
-        return View(user);
-    }
-
-    // POST: USERS/Delete/5
-    [HttpPost, ActionName("Delete")]
-    [ValidateAntiForgeryToken]
-    public async Task<IActionResult> DeleteConfirmed(int? id)
-    {
-        var user = await _context.Users.FindAsync(id);
-        if (user != null)
-        {
-            _context.Users.Remove(user);
-        }
-
-        await _context.SaveChangesAsync();
         return RedirectToAction(nameof(Index));
     }
 
-    private bool UserExists(int? id)
-    {
-        return _context.Users.Any(e => e.Id == id);
-    }
-
-    [Authorize(Policy = PermissionsNames.RoleEdit)]
+    // GET: Users/Edit/5
+    [Authorize(Policy = PermissionsNames.UserEdit)]
     [HttpGet]
-    public IActionResult AssignRoles(int Id)
+    public IActionResult Edit(int? id)
     {
-        User? user = _context.Users.Include(u => u.Roles).FirstOrDefault(u => u.Id == Id);
+        if (id == null)
+        {
+            return NotFound();
+        }
+
+        var user = _userRepository.GetById(id.Value);
 
         if (user == null)
         {
             return NotFound();
         }
-
-        List<Role> roles = _context.Roles.ToList();
-        ViewBag.AllRoles = roles;
-
-        ViewBag.AssignedRoles = user.Roles.Select(r => r.Id).ToList();
 
         return View(user);
     }
 
-    [Authorize(Policy = PermissionsNames.RoleEdit)]
+    // POST: Users/Edit/5
+    [Authorize(Policy = PermissionsNames.UserEdit)]
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public IActionResult AssignRoles(int Id, List<int> RolesIds)
+    public IActionResult Edit(int? id, [Bind("Id,Name,Email,UserName,Password")] User user)
     {
-        User? user = _context.Users
-            .Include(u => u.Roles)
-            .FirstOrDefault(u => u.Id == Id);
+        if (id == null || id != user.Id)
+        {
+            return NotFound();
+        }
+
+        if (!ModelState.IsValid)
+        {
+            return View(user);
+        }
+
+        var existingUser = _userRepository.GetById(id.Value);
+
+        if (existingUser == null)
+        {
+            return NotFound();
+        }
+
+        existingUser.Name = user.Name;
+        existingUser.Email = user.Email;
+        existingUser.UserName = user.UserName;
+        existingUser.Password = user.Password;
+
+        _userRepository.Update(existingUser);
+
+        return RedirectToAction(nameof(Index));
+    }
+
+    // GET: Users/Delete/5
+    [Authorize(Policy = PermissionsNames.UserDelete)]
+    [HttpGet]
+    public IActionResult Delete(int? id)
+    {
+        if (id == null)
+        {
+            return NotFound();
+        }
+
+        var user = _userRepository.GetById(id.Value);
 
         if (user == null)
         {
             return NotFound();
         }
 
-        user.Roles.Clear();
+        return View(user);
+    }
 
-        if (RolesIds != null && RolesIds.Any())
+    // POST: Users/Delete/5
+    [Authorize(Policy = PermissionsNames.UserDelete)]
+    [HttpPost]
+    [ActionName("Delete")]
+    [ValidateAntiForgeryToken]
+    public IActionResult DeleteConfirmed(int? id)
+    {
+        if (id == null)
         {
-            List<Role> selectedRoles = _context.Roles
-                .Where(r => RolesIds.Contains(r.Id))
-                .ToList();
-
-            foreach (Role role in selectedRoles)
-            {
-                user.Roles.Add(role);
-            }
+            return NotFound();
         }
 
-        _context.SaveChanges();
+        var user = _userRepository.GetById(id.Value);
 
-        return RedirectToAction("Index");
+        if (user == null)
+        {
+            return NotFound();
+        }
+
+        _userRepository.Delete(user);
+
+        return RedirectToAction(nameof(Index));
     }
+
+    // GET: Users/AssignRoles/5
+    [Authorize(Policy = PermissionsNames.RoleEdit)]
+    [HttpGet]
+    public IActionResult AssignRoles(int id)
+    {
+        var user = _specificUserRepository.GetUserWithRoles(id);
+
+        if (user == null)
+        {
+            return NotFound();
+        }
+
+        ViewBag.AllRoles = _specificUserRepository.GetAllRoles().ToList();
+
+        ViewBag.AssignedRoles = user.Roles?
+            .Select(r => r.Id)
+            .ToList() ?? new List<int>();
+
+        return View(user);
+    }
+
+    // POST: Users/AssignRoles/5
+    [Authorize(Policy = PermissionsNames.RoleEdit)]
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public IActionResult AssignRoles(int id, List<int> RolesIds)
+    {
+        var user = _specificUserRepository.GetUserWithRoles(id);
+
+        if (user == null)
+        {
+            return NotFound();
+        }
+
+        _specificUserRepository.AssignRoles(id, RolesIds);
+
+        return RedirectToAction(nameof(Index));
+    }
+
+
 }

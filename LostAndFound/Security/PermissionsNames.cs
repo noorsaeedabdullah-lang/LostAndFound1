@@ -11,6 +11,8 @@
         public const string LostItemEdit = "LostItems.Edit";
         public const string LostItemDelete = "LostItems.Delete";
 
+        public const string LostItemAssignTags = "LostItems.AssignTags";
+
         // Categories
         public const string CategoryView = "Categories.View";
         public const string CategoryCreate = "Categories.Create";
@@ -46,7 +48,7 @@
         // All Permissions (for AssignPermissions page)
         public static readonly string[] All =
         {
-            LostItemView, LostItemCreate, LostItemEdit, LostItemDelete,
+            LostItemView, LostItemCreate, LostItemEdit, LostItemDelete, LostItemAssignTags,
             CategoryView, CategoryCreate, CategoryEdit, CategoryDelete,
             TagView, TagCreate, TagEdit, TagDelete,
             UserView, UserCreate, UserEdit, UserDelete,

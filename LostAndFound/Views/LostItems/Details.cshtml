@@ -5,6 +5,22 @@
 }
 <div>
     <h2>@Model.ItemName</h2>
+    @if (!string.IsNullOrEmpty(Model.ImageUrl))
+    {
+        <div class="mb-3">
+            <img src="@Model.ImageUrl"
+                 alt="صورة الغرض المفقود"
+                 width="400"
+                 height="300"
+                 style="object-fit: contain; max-width: 100%;" />
+        </div>
+    }
+    else
+    {
+        <p>لا توجد صورة لهذا الغرض.</p>
+    }
+
+
     <p><strong>Location:</strong> @Model.Location</p>
     <p><strong>City:</strong> @Model.City</p>
     <p><strong>Date Reported:</strong> @Model.DateReported</p>

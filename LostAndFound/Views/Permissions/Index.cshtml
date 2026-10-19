@@ -7,18 +7,19 @@
 
 <h1>Index</h1>
 
-<p>
-    <a asp-action="Create">Create New</a>
-</p>
+@if (User.HasClaim(PermissionsNames.ClaimType, PermissionsNames.PermissionCreate))
+{
+    <p>
+        <a asp-action="Create">Create New</a>
+    </p>
+}
 <table class="table">
     <thead>
         <tr>
             <th>
                 @Html.DisplayNameFor(model => model.Name)
             </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Roles)
-            </th>
+           
             <th></th>
         </tr>
     </thead>
@@ -28,9 +29,7 @@
             <td>
                 @Html.DisplayFor(model => item.Name)
             </td>
-            <td>
-                @Html.DisplayFor(model => item.Roles)
-            </td>
+           
             <td>
                 
                     @if (User.HasClaim(PermissionsNames.ClaimType, PermissionsNames.PermissionEdit))

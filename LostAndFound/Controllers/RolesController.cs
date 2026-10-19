@@ -1,40 +1,45 @@
 
-using LostAndFound.Data;
 using LostAndFound.Models;
+using LostAndFound.Repositories.Base;
+using LostAndFound.Repositories.Roles;
 using LostAndFound.Security;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-
-
 
 [Authorize(Roles = "Admin")]
 public class RolesController : Controller
 {
+    private readonly IRepository<Role> _roleRepository;
+    private readonly IRoleRepository _specificRoleRepository;
 
-    private readonly AppDbContext _context;
-
-    public RolesController(AppDbContext context)
+    public RolesController(
+        IRepository<Role> roleRepository,
+        IRoleRepository specificRoleRepository)
     {
-        _context = context;
+        _roleRepository = roleRepository;
+        _specificRoleRepository = specificRoleRepository;
     }
 
-    // GET: ROLES
-    public async Task<IActionResult> Index()    
+    // GET: Roles
+    [Authorize(Policy = PermissionsNames.RoleView)]
+    public IActionResult Index()
     {
-        return View(await _context.Roles.ToListAsync());
+        var roles = _roleRepository.GetAll();
+
+        return View(roles);
     }
 
-    // GET: ROLES/Details/5
-    public async Task<IActionResult> Details(int? id)
+    // GET: Roles/Details/5
+    [Authorize(Policy = PermissionsNames.RoleView)]
+    public IActionResult Details(int? id)
     {
         if (id == null)
         {
             return NotFound();
         }
 
-        var role = await _context.Roles
-            .FirstOrDefaultAsync(m => m.Id == id);
+        var role = _roleRepository.GetById(id.Value);
+
         if (role == null)
         {
             return NotFound();
@@ -43,158 +48,165 @@ public class RolesController : Controller
         return View(role);
     }
 
-    // GET: ROLES/Create
+    // GET: Roles/Create
+    [Authorize(Policy = PermissionsNames.RoleCreate)]
+    [HttpGet]
     public IActionResult Create()
     {
         return View();
     }
 
-    // POST: ROLES/Create
-    // To protect from overposting attacks, enable the specific properties you want to bind to.
-    // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+    // POST: Roles/Create
+    [Authorize(Policy = PermissionsNames.RoleCreate)]
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create([Bind("Id,Name,Permissions,Users")] Role role)
+    public IActionResult Create([Bind("Name")] Role role)
     {
-        if (ModelState.IsValid)
+        if (!ModelState.IsValid)
         {
-            _context.Add(role);
-            await _context.SaveChangesAsync();
-            return RedirectToAction(nameof(Index));
-        }
-        return View(role);
-    }
-
-    // GET: ROLES/Edit/5
-    public async Task<IActionResult> Edit(int? id)
-    {
-        if (id == null)
-        {
-            return NotFound();
+            return View(role);
         }
 
-        var role = await _context.Roles.FindAsync(id);
-        if (role == null)
-        {
-            return NotFound();
-        }
-        return View(role);
-    }
+        _roleRepository.Add(role);
 
-    // POST: ROLES/Edit/5
-    // To protect from overposting attacks, enable the specific properties you want to bind to.
-    // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
-    [HttpPost]
-    [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(int? id, [Bind("Id,Name,Permissions,Users")] Role role)
-    {
-        if (id != role.Id)
-        {
-            return NotFound();
-        }
-
-        if (ModelState.IsValid)
-        {
-            try
-            {
-                _context.Update(role);
-                await _context.SaveChangesAsync();
-            }
-            catch (DbUpdateConcurrencyException)
-            {
-                if (!RoleExists(role.Id))
-                {
-                    return NotFound();
-                }
-                else
-                {
-                    throw;
-                }
-            }
-            return RedirectToAction(nameof(Index));
-        }
-        return View(role);
-    }
-
-    // GET: ROLES/Delete/5
-    public async Task<IActionResult> Delete(int? id)
-    {
-        if (id == null)
-        {
-            return NotFound();
-        }
-
-        var role = await _context.Roles
-            .FirstOrDefaultAsync(m => m.Id == id);
-        if (role == null)
-        {
-            return NotFound();
-        }
-
-        return View(role);
-    }
-
-    // POST: ROLES/Delete/5
-    [HttpPost, ActionName("Delete")]
-    [ValidateAntiForgeryToken]
-    public async Task<IActionResult> DeleteConfirmed(int? id)
-    {
-        var role = await _context.Roles.FindAsync(id);
-        if (role != null)
-        {
-            _context.Roles.Remove(role);
-        }
-
-        await _context.SaveChangesAsync();
         return RedirectToAction(nameof(Index));
     }
 
-    private bool RoleExists(int? id)
-    {
-        return _context.Roles.Any(e => e.Id == id);
-    }
-
-
-
+    // GET: Roles/Edit/5
     [Authorize(Policy = PermissionsNames.RoleEdit)]
     [HttpGet]
-    public IActionResult AssignPermissions(int Id) 
+    public IActionResult Edit(int? id)
     {
-        Role? role = _context.Roles.Include(r => r.Permissions).FirstOrDefault(r => r.Id == Id);
+        if (id == null)
+        {
+            return NotFound();
+        }
+
+        var role = _roleRepository.GetById(id.Value);
 
         if (role == null)
         {
             return NotFound();
         }
-
-        List<Permission> permissions = _context.Permissions.ToList();
-        ViewBag.AllPermissions = permissions;
-
-        ViewBag.AssignedPermissions = role.Permissions.Select(p => p.Id).ToList();
 
         return View(role);
     }
+
+    // POST: Roles/Edit/5
     [Authorize(Policy = PermissionsNames.RoleEdit)]
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public IActionResult AssignPermissions(int Id, List<int> permissionsIds)
+    public IActionResult Edit(
+        int? id,
+        [Bind("Id,Name")] Role role)
     {
-        Role? role = _context.Roles.Include(r => r.Permissions).FirstOrDefault(r => r.Id == Id);
+        if (id == null || id != role.Id)
+        {
+            return NotFound();
+        }
+
+        if (!ModelState.IsValid)
+        {
+            return View(role);
+        }
+
+        var existingRole = _roleRepository.GetById(id.Value);
+
+        if (existingRole == null)
+        {
+            return NotFound();
+        }
+
+        existingRole.Name = role.Name;
+
+        _roleRepository.Update(existingRole);
+
+        return RedirectToAction(nameof(Index));
+    }
+
+    // GET: Roles/Delete/5
+    [Authorize(Policy = PermissionsNames.RoleDelete)]
+    [HttpGet]
+    public IActionResult Delete(int? id)
+    {
+        if (id == null)
+        {
+            return NotFound();
+        }
+
+        var role = _roleRepository.GetById(id.Value);
+
         if (role == null)
         {
             return NotFound();
         }
-        role.Permissions.Clear();
 
-        List<Permission> selectedPermissions =
-                          _context.Permissions.Where(p => permissionsIds.Contains(p.Id)).ToList();
-        foreach (Permission permission in selectedPermissions)
-        {
-            role.Permissions.Add(permission);
-        }
-        _context.SaveChanges();
-
-        return RedirectToAction("Index");
+        return View(role);
     }
 
+    // POST: Roles/Delete/5
+    [Authorize(Policy = PermissionsNames.RoleDelete)]
+    [HttpPost, ActionName("Delete")]
+    [ValidateAntiForgeryToken]
+    public IActionResult DeleteConfirmed(int? id)
+    {
+        if (id == null)
+        {
+            return NotFound();
+        }
+
+        var role = _roleRepository.GetById(id.Value);
+
+        if (role == null)
+        {
+            return NotFound();
+        }
+
+        _roleRepository.Delete(role);
+
+        return RedirectToAction(nameof(Index));
+    }
+
+    // GET: Roles/AssignPermissions/5
+    [Authorize(Policy = PermissionsNames.RoleEdit)]
+    [HttpGet]
+    public IActionResult AssignPermissions(int id)
+    {
+        var role = _specificRoleRepository.GetRoleWithPermissions(id);
+
+        if (role == null)
+        {
+            return NotFound();
+        }
+
+        ViewBag.AllPermissions =
+            _specificRoleRepository.GetAllPermissions().ToList();
+
+        ViewBag.AssignedPermissions =
+            role.Permissions?.Select(p => p.Id).ToList()
+            ?? new List<int>();
+
+        return View(role);
+    }
+
+    // POST: Roles/AssignPermissions/5
+    [Authorize(Policy = PermissionsNames.RoleEdit)]
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public IActionResult AssignPermissions(
+        int id,
+        List<int>? permissionsIds)
+    {
+        var role = _specificRoleRepository.GetById(id);
+
+        if (role == null)
+        {
+            return NotFound();
+        }
+
+        _specificRoleRepository.AssignPermissions(id, permissionsIds);
+
+        return RedirectToAction(nameof(Index));
+    }
 }
+

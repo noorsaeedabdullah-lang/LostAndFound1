@@ -39,8 +39,11 @@ namespace LostAndFound.Models
 
         public ICollection<Tag>? Tags { get; set; }
 
+        //هنا اضافة لصورة الغرض المفقود 
+        public string? ImageUrl { get; set; }
 
-       
+
+
 
 
     }

@@ -1,0 +1,118 @@
+﻿
+
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<h1>Welcome, @User.Identity?.Name</h1>
+<hr />
+
+<div class="row">
+
+    @* Lost Items *@
+    @if (User.HasClaim(PermissionsNames.ClaimType, PermissionsNames.LostItemView))
+    {
+        <div class="col-md-4 mb-3">
+            <div class="card">
+                <div class="card-body">
+                    <h5>Lost Items</h5>
+                    <a asp-controller="LostItems" asp-action="Index" class="btn btn-primary">
+                        Lost Items List
+                    </a>
+                </div>
+            </div>
+        </div>
+    }
+
+    @* Categories *@
+    @if (User.HasClaim(PermissionsNames.ClaimType, PermissionsNames.CategoryView))
+    {
+        <div class="col-md-4 mb-3">
+            <div class="card">
+                <div class="card-body">
+                    <h5>Categories</h5>
+                    <a asp-controller="Categories" asp-action="Index" class="btn btn-primary">
+                        Categories List
+                    </a>
+                </div>
+            </div>
+        </div>
+    }
+
+    @* Tags *@
+    @if (User.HasClaim(PermissionsNames.ClaimType, PermissionsNames.TagView))
+    {
+        <div class="col-md-4 mb-3">
+            <div class="card">
+                <div class="card-body">
+                    <h5>Tags</h5>
+                    <a asp-controller="Tags" asp-action="Index" class="btn btn-primary">
+                        Tags List
+                    </a>
+                </div>
+            </div>
+        </div>
+    }
+
+    @* Users *@
+    @if (User.HasClaim(PermissionsNames.ClaimType, PermissionsNames.UserView))
+    {
+        <div class="col-md-4 mb-3">
+            <div class="card">
+                <div class="card-body">
+                    <h5>Users</h5>
+                    <a asp-controller="Users" asp-action="Index" class="btn btn-primary">
+                        Users List
+                    </a>
+                </div>
+            </div>
+        </div>
+    }
+
+    @* Roles *@
+    @if (User.HasClaim(PermissionsNames.ClaimType, PermissionsNames.RoleView))
+    {
+        <div class="col-md-4 mb-3">
+            <div class="card">
+                <div class="card-body">
+                    <h5>Roles</h5>
+                    <a asp-controller="Roles" asp-action="Index" class="btn btn-primary">
+                        Roles List
+                    </a>
+                </div>
+            </div>
+        </div>
+    }
+
+    @* Permissions *@
+    @if (User.HasClaim(PermissionsNames.ClaimType, PermissionsNames.PermissionView))
+    {
+        <div class="col-md-4 mb-3">
+            <div class="card">
+                <div class="card-body">
+                    <h5>Permissions</h5>
+                    <a asp-controller="Permissions" asp-action="Index" class="btn btn-primary">
+                        Permissions List
+                    </a>
+                </div>
+            </div>
+        </div>
+    }
+
+    @* Administration - Admin only *@
+    @if (User.IsInRole("Admin"))
+    {
+        <div class="col-md-4 mb-3">
+            <div class="card">
+                <div class="card-body">
+                    <h5>Administration</h5>
+                    <a asp-controller="Users" asp-action="Index" class="btn btn-primary">
+                        Users List
+                    </a>
+                </div>
+            </div>
+        </div>
+    }
+
+</div>
+
