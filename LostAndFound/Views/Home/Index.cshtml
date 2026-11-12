@@ -1,4 +1,149 @@
-﻿@{
+﻿<style>
+    body {
+        background: linear-gradient(135deg, #E8F3F0, #D4E9E3);
+        color: #244541;
+        font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+        line-height: 1.7;
+    }
+
+        /* تنسيق العنوان الرئيسي */
+        body > h1,
+        h1 {
+            margin-top: 35px;
+            color: #214A43;
+            font-size: 28px;
+            font-weight: 750;
+            text-align: center;
+            overflow-wrap: anywhere;
+        }
+
+    /* الخطوط الفاصلة */
+    hr {
+        margin: 25px 0;
+        border-color: #DDECE6;
+        opacity: 1;
+    }
+
+    /* عناوين الأقسام */
+    h3 {
+        margin: 25px 0 18px;
+        color: #26796B;
+        font-size: 21px;
+        font-weight: 700;
+        text-align: center;
+    }
+
+    /* القوائم */
+    ul {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+        margin: 0 auto 25px;
+        padding: 0;
+        list-style: none;
+    }
+
+        ul li {
+            padding: 10px 18px;
+            background: #EAF6F1;
+            color: #26796B;
+            border: 1px solid #D6EBE2;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+    /* الرسائل عند عدم وجود أدوار أو صلاحيات */
+    p {
+        color: #78918B;
+        font-size: 14px;
+        text-align: center;
+    }
+
+    /* جدول الصلاحيات */
+    .table {
+        width: 100%;
+        margin: 20px auto 35px;
+        background: #FFFFFF;
+        border: 1px solid #DDECE6;
+        border-radius: 12px;
+        overflow: hidden;
+        vertical-align: middle;
+    }
+
+        .table thead th {
+            padding: 15px 12px;
+            background: #DFF1EA;
+            color: #214A43;
+            border-color: #D3E7DE;
+            font-size: 14px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .table tbody td {
+            padding: 13px 12px;
+            color: #365D55;
+            border-color: #E4EEE9;
+            font-size: 13px;
+            text-align: center;
+            overflow-wrap: anywhere;
+        }
+
+    /* الصفوف المتناوبة */
+    .table-striped > tbody > tr:nth-of-type(odd) > * {
+        background-color: #F3F9F6;
+        color: #365D55;
+    }
+
+    /* تأثير المرور على الصف */
+    .table tbody tr:hover > * {
+        background-color: #EAF6F1;
+    }
+
+    /* الصلاحية موجودة */
+    .text-success {
+        display: inline-block;
+        padding: 6px 12px;
+        background: #E4F5EA;
+        color: #237849 !important;
+        border-radius: 9px;
+        font-weight: 650;
+    }
+
+    /* الصلاحية غير موجودة */
+    .text-danger {
+        display: inline-block;
+        padding: 6px 12px;
+        background: #FCEDEA;
+        color: #B95F50 !important;
+        border-radius: 9px;
+        font-weight: 650;
+    }
+
+    /* الشاشات الصغيرة */
+   
+        h1 {
+            font-size: 22px;
+        }
+
+        h3 {
+            font-size: 18px;
+        }
+
+        .table thead th,
+        .table tbody td {
+            padding: 9px 6px;
+            font-size: 12px;
+        }
+    }
+</style>
+
+
+
+@{
     ViewData["Title"] = "Home Page";
 }
 

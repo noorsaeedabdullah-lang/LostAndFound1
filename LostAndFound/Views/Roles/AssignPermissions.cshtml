@@ -24,3 +24,180 @@
     }
     <button type="submit" class="btn btn-primary">Save</button>
 </form> 
+
+
+<style>
+
+
+
+/* الخلفية والخط */
+body {
+    background: linear-gradient(135deg, #E8F3F0, #D4E9E3);
+    color: #244541;
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    line-height: 1.6;
+}
+
+/* الحاوية الرئيسية */
+main[role="main"] {
+    width: 100%;
+    padding: 25px 16px 40px;
+}
+
+/* عنوان الصفحة */
+main[role="main"] h1 {
+    margin: 0 0 12px;
+    color: #214A43;
+    font-size: 30px;
+    font-weight: 800;
+    text-align: center;
+}
+
+/* عنوان الصلاحيات */
+main[role="main"] h2 {
+    max-width: 600px;
+    margin: 0 auto 22px;
+    color: #26796B;
+    font-size: 20px;
+    font-weight: 700;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+/* بطاقة النموذج */
+main[role="main"] form[action*="AssignPermissions"] {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 30px;
+    background: #FFFFFF;
+    border: 1px solid #DDECE6;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(15, 70, 60, 0.10);
+}
+
+/* كل صلاحية */
+main[role="main"] form[action*="AssignPermissions"] .form-check {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 50px;
+    margin: 0 0 10px !important;
+    padding: 12px 14px;
+    background: #F6FAF8;
+    border: 1px solid #E3EFE9;
+    border-radius: 10px;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+/* تأثير المرور على الصلاحية */
+main[role="main"] form[action*="AssignPermissions"] .form-check:hover {
+    background: #EAF6F1;
+    border-color: #C5E2D7;
+}
+
+/* مربع الاختيار */
+main[role="main"] form[action*="AssignPermissions"] .form-check-input {
+    float: none;
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    border: 1px solid #A9C8BD;
+    cursor: pointer;
+    accent-color: #269685;
+}
+
+/* عند تحديد مربع الاختيار */
+main[role="main"] form[action*="AssignPermissions"] .form-check-input:checked {
+    background-color: #269685;
+    border-color: #269685;
+}
+
+/* التركيز على مربع الاختيار */
+main[role="main"] form[action*="AssignPermissions"] .form-check-input:focus {
+    border-color: #269685;
+    box-shadow: 0 0 0 3px rgba(38, 150, 133, 0.15);
+}
+
+/* اسم الصلاحية */
+main[role="main"] form[action*="AssignPermissions"] .form-check-label {
+    flex: 1;
+    margin: 0;
+    color: #365D55;
+    font-size: 14px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+}
+
+/* زر الحفظ */
+main[role="main"] form[action*="AssignPermissions"] button[type="submit"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 130px;
+    min-height: 44px;
+    margin-top: 18px;
+    padding: 10px 24px;
+    background: #269685;
+    color: #FFFFFF;
+    border: 1px solid #269685;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+/* تأثير المرور على زر الحفظ */
+main[role="main"] form[action*="AssignPermissions"] button[type="submit"]:hover {
+    background: #1B7F70;
+    border-color: #1B7F70;
+}
+
+/* التركيز بلوحة المفاتيح */
+main[role="main"] form[action*="AssignPermissions"] button[type="submit"]:focus-visible {
+    outline: 3px solid rgba(38, 150, 133, 0.3);
+    outline-offset: 3px;
+}
+
+
+
+    main[role="main"] {
+        padding: 18px 12px 30px;
+    }
+
+    main[role="main"] h1 {
+        font-size: 25px;
+    }
+
+    main[role="main"] h2 {
+        font-size: 18px;
+        margin-bottom: 18px;
+    }
+
+    main[role="main"] form[action*="AssignPermissions"] {
+        padding: 20px 16px;
+        border-radius: 16px;
+    }
+
+    main[role="main"] form[action*="AssignPermissions"] .form-check {
+        padding: 11px 10px;
+    }
+
+    main[role="main"] form[action*="AssignPermissions"] button[type="submit"] {
+        width: 100%;
+    }
+}
+
+/* تقليل الحركة حسب إعدادات المستخدم */
+
+    main[role="main"] form[action*="AssignPermissions"] .form-check,
+    main[role="main"] form[action*="AssignPermissions"] button[type="submit"] {
+        transition: none;
+    }
+}
+
+</style>

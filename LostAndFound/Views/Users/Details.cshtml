@@ -1,3 +1,99 @@
+<style>
+
+/* ===== User Details Page ===== */
+
+/* العنوان الرئيسي */
+main[role="main"] > h1 {
+    color: #214A43;
+    font-weight: 700;
+    margin-bottom: 24px;
+}
+
+/* بطاقة التفاصيل */
+main[role="main"] > div:has(> dl.row) {
+    max-width: 750px;
+    background-color: #FFFFFF;
+    border: 1px solid #DDECE6;
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 20px;
+    box-shadow: 0 5px 18px rgba(36, 69, 65, 0.08);
+}
+
+/* عنوان User */
+main[role="main"] > div:has(> dl.row) h4 {
+    color: #214A43;
+    font-weight: 600;
+    margin-bottom: 16px;
+}
+
+/* الخط الفاصل */
+main[role="main"] > div:has(> dl.row) hr {
+    border-color: #DDECE6;
+    margin-bottom: 22px;
+}
+
+/* صف التفاصيل */
+main[role="main"] > div:has(> dl.row) dl.row {
+    background-color: #F6FAF8;
+    border-radius: 10px;
+    padding: 16px;
+    margin: 0;
+}
+
+/* أسماء الحقول */
+main[role="main"] > div:has(> dl.row) dt {
+    color: #244541;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+/* قيم الحقول */
+main[role="main"] > div:has(> dl.row) dd {
+    color: #52716A;
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+/* روابط Edit و Back to List */
+main[role="main"] > div:has(> a[href*="/Edit"]),
+main[role="main"] > div:has(> a[href*="/Index"]) {
+    max-width: 750px;
+}
+
+/* تنسيق الروابط */
+main[role="main"] > div:has(> a[href*="/Edit"]) a,
+main[role="main"] > div:has(> a[href*="/Index"]) a {
+    display: inline-block;
+    color: #269685;
+    text-decoration: none;
+    font-weight: 600;
+    margin-right: 14px;
+    transition: color 0.2s ease;
+}
+
+main[role="main"] > div:has(> a[href*="/Edit"]) a:hover,
+main[role="main"] > div:has(> a[href*="/Index"]) a:hover {
+    color: #1B7F70;
+    text-decoration: underline;
+}
+
+/* الشاشات الصغيرة */
+
+    main[role="main"] > div:has(> dl.row) {
+        padding: 18px;
+    }
+
+    main[role="main"] > div:has(> dl.row) dt,
+    main[role="main"] > div:has(> dl.row) dd {
+        width: 100%;
+    }
+}
+
+</style>
+
+
+
 @using LostAndFound.Security
 @model LostAndFound.Models.User
 

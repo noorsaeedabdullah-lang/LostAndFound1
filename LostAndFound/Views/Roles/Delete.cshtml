@@ -25,3 +25,145 @@
         <a asp-action="Index">Back to List</a>
     </form>
 </div>
+
+
+<style>
+
+    /* ===========================
+   Delete Role Page
+=========================== */
+
+/* عنوان الصفحة */
+main[role="main"] > h1 {
+    color: #214A43;
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+/* رسالة التأكيد */
+main[role="main"] > h3 {
+    color: #C96B5B;
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin-bottom: 24px;
+}
+
+/* حاوية بيانات الدور */
+main[role="main"] > div:has(> dl) {
+    max-width: 650px;
+    background-color: #FFFFFF;
+    padding: 30px;
+    border: 1px solid #DDECE6;
+    border-radius: 16px;
+    box-shadow: 0 6px 20px rgba(36, 69, 65, 0.08);
+}
+
+/* اسم الموديل */
+main[role="main"] > div:has(> dl) h4 {
+    color: #214A43;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+    overflow-wrap: anywhere;
+}
+
+/* الخط الفاصل */
+main[role="main"] > div:has(> dl) hr {
+    border: 0;
+    border-top: 1px solid #DDECE6;
+    margin: 18px 0;
+}
+
+/* صف بيانات الدور */
+main[role="main"] dl.row {
+    margin: 0 0 25px;
+    padding: 16px;
+    background-color: #F6FAF8;
+    border-radius: 10px;
+}
+
+/* اسم الحقل */
+main[role="main"] dl dt {
+    color: #244541;
+    font-weight: 700;
+}
+
+/* قيمة الحقل */
+main[role="main"] dl dd {
+    color: #526B66;
+    overflow-wrap: anywhere;
+}
+
+/* نموذج الحذف */
+main[role="main"] form:has(input.btn-danger) {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+/* زر Delete */
+main[role="main"] form input.btn-danger {
+    background-color: #C96B5B;
+    border: 1px solid #C96B5B;
+    color: #FFFFFF;
+    font-weight: 600;
+    padding: 10px 24px;
+    border-radius: 8px;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+/* تأثير المرور على زر الحذف */
+main[role="main"] form input.btn-danger:hover {
+    background-color: #AD5143;
+    border-color: #AD5143;
+    transform: translateY(-1px);
+}
+
+/* رابط Back to List */
+main[role="main"] form:has(input.btn-danger) a {
+    display: inline-block;
+    background-color: #E8F3F0;
+    color: #214A43;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 10px 18px;
+    border: 1px solid #DDECE6;
+    border-radius: 8px;
+    transition: background-color 0.2s ease;
+}
+
+/* تأثير المرور على رابط الرجوع */
+main[role="main"] form:has(input.btn-danger) a:hover {
+    background-color: #D4E9E3;
+    color: #1B7F70;
+}
+
+/* ===========================
+   Responsive Design
+=========================== */
+
+
+    main[role="main"] > div:has(> dl) {
+        padding: 20px;
+    }
+
+    main[role="main"] dl dt,
+    main[role="main"] dl dd {
+        width: 100%;
+    }
+
+    main[role="main"] form:has(input.btn-danger) {
+        align-items: stretch;
+    }
+
+    main[role="main"] form input.btn-danger,
+    main[role="main"] form:has(input.btn-danger) a {
+        text-align: center;
+        width: 100%;
+    }
+}
+
+</style>

@@ -1,3 +1,209 @@
+<style>
+
+/* الخلفية والخط */
+body {
+background: linear-gradient(135deg, #E8F3F0, #D4E9E3);
+color: #244541;
+font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+line-height: 1.7;
+}
+
+/* عنوان الصفحة */
+h1 {
+margin: 35px 0 12px;
+color: #214A43;
+font-size: 30px;
+font-weight: 800;
+text-align: center;
+}
+
+/* رسالة التأكيد */
+h3 {
+margin: 0 auto 25px;
+padding: 0 15px;
+color: #B95F50;
+font-size: 17px;
+font-weight: 600;
+text-align: center;
+}
+
+/* البطاقة الرئيسية */
+body > div:last-of-type {
+width: calc(100% - 30px);
+max-width: 700px;
+margin: 0 auto 40px;
+padding: 36px;
+background: #FFFFFF;
+border: 1px solid #DDECE6;
+border-radius: 22px;
+box-shadow: 0 15px 40px rgba(15, 70, 60, 0.10);
+}
+
+/* اسم النموذج */
+h4 {
+margin: 0 0 18px;
+color: #26796B;
+font-size: 17px;
+font-weight: 650;
+text-align: center;
+overflow-wrap: anywhere;
+}
+
+/* الخط الفاصل */
+hr {
+margin: 20px 0;
+border-color: #DDECE6;
+opacity: 1;
+}
+
+/* بيانات الصلاحية */
+dl.row {
+display: grid;
+grid-template-columns: 150px minmax(0, 1fr);
+gap: 15px;
+align-items: start;
+margin: 0 0 25px;
+padding: 18px;
+background: #F6FAF8;
+border: 1px solid #E3EEE8;
+border-radius: 14px;
+}
+
+dl.row dt,
+dl.row dd {
+width: auto;
+margin: 0;
+padding: 12px;
+border-radius: 10px;
+}
+
+dl.row dt {
+background: #E3F1EB;
+color: #52756C;
+font-size: 14px;
+font-weight: 700;
+}
+
+dl.row dd {
+background: #FFFFFF;
+color: #214A43;
+font-size: 14px;
+font-weight: 600;
+overflow-wrap: anywhere;
+}
+
+/* نموذج الحذف */
+form {
+display: flex;
+flex-wrap: wrap;
+justify-content: center;
+align-items: center;
+gap: 12px;
+text-align: center;
+}
+
+/* زر الحذف */
+input[type="submit"].btn-danger {
+min-width: 125px;
+min-height: 42px;
+padding: 10px 22px;
+background: #C96B5B;
+color: #FFFFFF;
+border: none;
+border-radius: 12px;
+font-family: inherit;
+font-size: 14px;
+font-weight: 700;
+cursor: pointer;
+transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+input[type="submit"].btn-danger:hover {
+background: #AD5143;
+transform: translateY(-2px);
+}
+
+input[type="submit"].btn-danger:active {
+transform: translateY(0);
+}
+
+/* رابط العودة */
+form a {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+min-height: 42px;
+padding: 10px 16px;
+color: #26796B;
+background: #FFFFFF;
+border: 1px solid #D6EBE2;
+border-radius: 12px;
+font-size: 14px;
+font-weight: 600;
+text-decoration: none;
+transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+form a:hover {
+background: #EAF6F1;
+color: #075E51;
+}
+
+/* التركيز بلوحة المفاتيح */
+input[type="submit"].btn-danger:focus-visible,
+form a:focus-visible {
+outline: 3px solid rgba(38, 150, 133, 0.35);
+outline-offset: 3px;
+}
+
+/* الشاشات الصغيرة */
+
+h1 {
+margin-top: 25px;
+font-size: 26px;
+}
+
+
+h3 {
+    font-size: 15px;
+}
+
+body > div:last-of-type {
+    padding: 22px 17px;
+    border-radius: 19px;
+}
+
+dl.row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 13px 8px;
+}
+
+dl.row dt,
+dl.row dd {
+    padding: 10px;
+}
+
+form {
+    gap: 10px;
+}
+
+
+}
+
+/* تقليل الحركة لمن يفضل ذلك */
+
+input[type="submit"].btn-danger,
+form a {
+transition: none;
+}
+
+
+
+</style>
+
+
+
 @model LostAndFound.Models.Permission
 
 @{
@@ -21,7 +227,7 @@
  
     <form asp-action="Delete" method="post">
         <input type="hidden" asp-for="Id" />
-        <input type="submit" value="Delete" class="btn btn-danger" /> |
+        <input type="submit" value="Delete" class="btn btn-danger" /> 
         <a asp-action="Index">Back to List</a>
     </form>
 </div>

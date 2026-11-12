@@ -1,4 +1,142 @@
-﻿@model LostAndFound.Models.LostItem
+﻿
+<style>
+    /* الخلفية والخط */
+    body {
+        background: linear-gradient(135deg, #E8F3F0, #D4E9E3);
+        color: #244541;
+        font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+        line-height: 1.7;
+    }
+
+    /* عنوان الصفحة */
+    h1 {
+        margin: 35px 0 12px;
+        color: #214A43;
+        font-size: 30px;
+        font-weight: 800;
+        text-align: center;
+    }
+
+    /* اسم العنصر */
+    h2 {
+        margin: 0 0 25px;
+        color: #52756C;
+        font-size: 20px;
+        font-weight: 600;
+        text-align: center;
+        overflow-wrap: anywhere;
+    }
+
+    /* بطاقة النموذج */
+    h2 + form {
+        width: calc(100% - 30px);
+        max-width: 600px;
+        margin: 0 auto 40px;
+        padding: 30px;
+        background: #FFFFFF;
+        border: 1px solid #DDECE6;
+        border-radius: 22px;
+        box-shadow: 0 15px 40px rgba(15, 70, 60, 0.10);
+    }
+
+    /* كل خيار */
+    .form-check {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 12px !important;
+        padding: 13px 16px 13px 38px;
+        background: #F6FAF8;
+        border: 1px solid #E3EEE8;
+        border-radius: 12px;
+        transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .form-check:hover {
+        background: #EAF6F1;
+        border-color: #BBDCD0;
+    }
+
+    /* مربع الاختيار */
+    .form-check-input {
+        flex-shrink: 0;
+        width: 18px;
+        height: 18px;
+        margin: 0 0 0 -26px !important;
+        border: 1px solid #A9C9BE;
+        cursor: pointer;
+    }
+
+    .form-check-input:checked {
+        background-color: #269685;
+        border-color: #269685;
+    }
+
+    .form-check-input:focus {
+        border-color: #269685;
+        box-shadow: 0 0 0 3px rgba(38, 150, 133, 0.15);
+    }
+
+    /* اسم الوسم */
+    .form-check-label {
+        flex: 1;
+        color: #365D55;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        overflow-wrap: anywhere;
+    }
+
+    /* زر الحفظ */
+    h2 + form .btn-primary {
+        display: block;
+        width: 100%;
+        margin-top: 25px;
+        padding: 12px 20px;
+        background: #269685;
+        border: 1px solid #269685;
+        border-radius: 12px;
+        color: #FFFFFF;
+        font-family: inherit;
+        font-size: 15px;
+        font-weight: 700;
+        transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    h2 + form .btn-primary:hover {
+        background: #1B7F70;
+        border-color: #1B7F70;
+        color: #FFFFFF;
+        transform: translateY(-2px);
+    }
+
+    /* الشاشات الصغيرة */
+  
+        h1 {
+            margin-top: 25px;
+            font-size: 26px;
+        }
+
+        h2 {
+            padding: 0 15px;
+            font-size: 18px;
+        }
+
+        h2 + form {
+            padding: 22px 17px;
+            border-radius: 19px;
+        }
+
+        .form-check {
+            padding-top: 12px;
+            padding-bottom: 12px;
+        }
+    }
+</style>
+
+
+
+@model LostAndFound.Models.LostItem
 
 @{
     ViewData["Title"] = "Assign Tags";

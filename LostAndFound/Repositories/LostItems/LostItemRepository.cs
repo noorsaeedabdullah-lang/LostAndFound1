@@ -12,7 +12,7 @@ namespace LostAndFound.Repositories.LostItems
         }
 
 
-    public IEnumerable<LostItem> GetAllLostItemsWithCategoryAndUser()
+public IEnumerable<LostItem> GetAllLostItemsWithCategoryAndUser()
         {
             return _dbContext.LostItems
                 .Include(l => l.Category)
@@ -101,6 +101,12 @@ namespace LostAndFound.Repositories.LostItems
             existingItem.Description = item.Description;
             existingItem.Status = item.Status;
             existingItem.CategoryId = item.CategoryId;
+
+            // تحديث مسار الصورة عند رفع صورة جديدة، والإبقاء على القديمة إذا لم تُرفع صورة
+            if (item.ImageUrl != null)
+            {
+                existingItem.ImageUrl = item.ImageUrl;
+            }
 
             if (existingItem.Tags == null)
             {

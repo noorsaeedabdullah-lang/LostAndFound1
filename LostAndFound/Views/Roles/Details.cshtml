@@ -30,3 +30,133 @@
                     }
     <a asp-action="Index">Back to List</a>
 </div>
+
+
+
+<style>
+
+/* ===========================
+   Role Details Page
+=========================== */
+
+/* عنوان الصفحة */
+main[role="main"] > h1 {
+    color: #214A43;
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 24px;
+}
+
+/* حاوية تفاصيل الدور */
+main[role="main"] > div:has(> dl) {
+    max-width: 650px;
+    background-color: #FFFFFF;
+    padding: 30px;
+    border: 1px solid #DDECE6;
+    border-radius: 16px;
+    box-shadow: 0 6px 20px rgba(36, 69, 65, 0.08);
+}
+
+/* عنوان Role */
+main[role="main"] > div:has(> dl) h4 {
+    color: #214A43;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 16px;
+}
+
+/* الخط الفاصل */
+main[role="main"] > div:has(> dl) hr {
+    border: 0;
+    border-top: 1px solid #DDECE6;
+    margin: 18px 0;
+}
+
+/* صف بيانات الدور */
+main[role="main"] dl.row {
+    margin: 0;
+    padding: 16px;
+    background-color: #F6FAF8;
+    border-radius: 10px;
+}
+
+/* اسم الحقل */
+main[role="main"] dl dt {
+    color: #244541;
+    font-weight: 700;
+}
+
+/* قيمة الحقل */
+main[role="main"] dl dd {
+    color: #526B66;
+    overflow-wrap: anywhere;
+}
+
+/* حاوية الروابط */
+main[role="main"] > div:has(> a) {
+    max-width: 650px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+/* روابط Edit و Back to List */
+main[role="main"] > div:has(> a) a {
+    display: inline-block;
+    padding: 10px 22px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* رابط Edit */
+main[role="main"] > div:has(> a) a[href*="/Edit"] {
+    background-color: #269685;
+    color: #FFFFFF;
+    border: 1px solid #269685;
+}
+
+/* تأثير المرور على Edit */
+main[role="main"] > div:has(> a) a[href*="/Edit"]:hover {
+    background-color: #1B7F70;
+    border-color: #1B7F70;
+}
+
+/* رابط Back to List */
+main[role="main"] > div:has(> a) a[href*="/Index"] {
+    background-color: #E8F3F0;
+    color: #214A43;
+    border: 1px solid #DDECE6;
+}
+
+/* تأثير المرور على Back to List */
+main[role="main"] > div:has(> a) a[href*="/Index"]:hover {
+    background-color: #D4E9E3;
+    color: #1B7F70;
+}
+
+/* ===========================
+   Responsive Design
+=========================== */
+
+
+    main[role="main"] > div:has(> dl) {
+        padding: 20px;
+    }
+
+    main[role="main"] dl dt,
+    main[role="main"] dl dd {
+        width: 100%;
+    }
+
+    main[role="main"] > div:has(> a) a {
+        flex: 1;
+        text-align: center;
+    }
+}
+
+
+</style>

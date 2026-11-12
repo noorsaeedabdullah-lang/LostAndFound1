@@ -1,4 +1,4 @@
-﻿@using System.Security.Claims
+﻿@* @using System.Security.Claims
 @using LostAndFound.Security
 
 @{
@@ -78,7 +78,7 @@ else
         </tr>
     </thead>
 
-    ```
+    
     <tbody>
         @foreach (string permission in PermissionsNames.All)
         {
@@ -106,6 +106,327 @@ else
             </tr>
         }
     </tbody>
-   
 
 </table>
+ *@
+
+
+@using System.Security.Claims
+@using LostAndFound.Security
+
+@{
+    ViewData["Title"] = "My Access";
+
+// استخراج أدوار المستخدم الحالي
+var roles = User.Claims
+    .Where(c => c.Type == ClaimTypes.Role)
+    .Select(c => c.Value)
+    .Distinct()
+    .ToList();
+
+    // استخراج الصلاحيات الموجودة في Claims المستخدم
+    var permissions = User.Claims
+        .Where(c => c.Type == PermissionsNames.ClaimType)
+        .Select(c => c.Value)
+        .Distinct()
+        .ToList();
+
+}
+
+<div class="access-page">
+
+    <div class="access-header">
+        <div class="access-icon">✓</div>
+
+        <h1>@User.Identity?.Name - My Access</h1>
+
+        <p class="access-description">
+            View your assigned roles and current permissions.
+        </p>
+    </div>
+
+    <hr />
+
+    <section class="access-section">
+        <h3>Roles - الأدوار</h3>
+
+        @if (roles.Any())
+        {
+            <ul class="access-list">
+                @foreach (var role in roles)
+                {
+                    <li>@role</li>
+                }
+            </ul>
+        }
+        else
+        {
+            <p class="empty-message">No Role Assigned</p>
+        }
+    </section>
+
+    <hr />
+
+    <section class="access-section">
+        <h3>Permissions - الصلاحيات الحالية</h3>
+
+        @if (permissions.Any())
+        {
+            <ul class="access-list">
+                @foreach (var permission in permissions)
+                {
+                    <li>@permission</li>
+                }
+            </ul>
+        }
+        else
+        {
+            <p class="empty-message">No Permission Assigned</p>
+        }
+    </section>
+
+    <hr />
+
+    <section class="access-section">
+        <h3>Permission Status - حالة جميع الصلاحيات</h3>
+
+        <p class="access-description">
+            يوضح الجدول التالي هل الصلاحية موجودة ضمن Claims المستخدم الحالي.
+        </p>
+
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped permission-table">
+                <thead>
+                    <tr>
+                        <th>Permission Name</th>
+                        <th>Has Permission?</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (string permission in PermissionsNames.All)
+                    {
+                        bool hasPermission = User.HasClaim(
+                            PermissionsNames.ClaimType,
+                            permission
+                        );
+
+                        <tr>
+                            <td>@permission</td>
+                            <td>
+                                @if (hasPermission)
+                                {
+                                    <span class="permission-yes">
+                                        True - يمتلك الصلاحية
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="permission-no">
+                                        False - لا يمتلك الصلاحية
+                                    </span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </section>
+ 
+
+</div>
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        background: linear-gradient(135deg, #E8F3F0, #D4E9E3);
+        color: #244541;
+        font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+        line-height: 1.6;
+    }
+
+    /* الحاوية الرئيسية */
+    .access-page {
+        width: 100%;
+        max-width: 950px;
+        margin: 45px auto;
+        padding: 35px;
+        background: #FFFFFF;
+        border: 1px solid #DDECE6;
+        border-radius: 24px;
+        box-shadow: 0 15px 40px rgba(15, 70, 60, 0.10);
+        text-align: center;
+    }
+
+    /* رأس الصفحة */
+    .access-header {
+        margin-bottom: 25px;
+    }
+
+    .access-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 65px;
+        height: 65px;
+        margin: 0 auto 18px;
+        border-radius: 20px;
+        background: #E4F4EE;
+        color: #269685;
+        font-size: 30px;
+        font-weight: 800;
+    }
+
+    .access-header h1 {
+        margin: 0 0 10px;
+        color: #214A43;
+        font-size: 27px;
+        font-weight: 750;
+        overflow-wrap: anywhere;
+    }
+
+    .access-description {
+        color: #78918B;
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+    /* الخطوط الفاصلة */
+    .access-page hr {
+        margin: 28px 0;
+        border: 0;
+        border-top: 1px solid #E0ECE7;
+        opacity: 1;
+    }
+
+    /* أقسام الأدوار والصلاحيات */
+    .access-section {
+        margin-bottom: 20px;
+    }
+
+        .access-section h3 {
+            margin-bottom: 20px;
+            color: #26796B;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+    /* قائمة الأدوار والصلاحيات */
+    .access-list {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+        .access-list li {
+            padding: 10px 18px;
+            background: #EAF6F1;
+            color: #26796B;
+            border: 1px solid #D6EBE2;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+    .empty-message {
+        display: inline-block;
+        margin: 0;
+        padding: 12px 20px;
+        background: #FFF4F1;
+        color: #B95F50;
+        border: 1px solid #F5DFD9;
+        border-radius: 12px;
+        font-size: 14px;
+    }
+
+    /* جدول الصلاحيات */
+    .permission-table {
+        width: 100%;
+        margin-top: 20px;
+        border-color: #DDECE6;
+        border-radius: 12px;
+        overflow: hidden;
+        vertical-align: middle;
+    }
+
+        .permission-table thead th {
+            padding: 15px 12px;
+            background: #DFF1EA;
+            color: #214A43;
+            border-color: #D3E7DE;
+            font-size: 14px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .permission-table tbody td {
+            padding: 13px 12px;
+            color: #365D55;
+            border-color: #E4EEE9;
+            font-size: 13px;
+            text-align: center;
+            overflow-wrap: anywhere;
+        }
+
+        .permission-table.table-striped > tbody > tr:nth-of-type(odd) > * {
+            background-color: #F6FAF8;
+            color: #365D55;
+        }
+
+        .permission-table tbody tr:hover > * {
+            background-color: #EAF6F1;
+        }
+
+    /* الصلاحية موجودة */
+    .permission-yes {
+        display: inline-block;
+        padding: 6px 12px;
+        background: #E4F5EA;
+        color: #237849;
+        border-radius: 9px;
+        font-weight: 650;
+    }
+
+    /* الصلاحية غير موجودة */
+    .permission-no {
+        display: inline-block;
+        padding: 6px 12px;
+        background: #FCEDEA;
+        color: #B95F50;
+        border-radius: 9px;
+        font-weight: 650;
+    }
+
+    /* الشاشات الصغيرة */
+  
+        .access-page {
+            width: calc(100% - 24px);
+            margin: 20px auto;
+            padding: 22px 15px;
+            border-radius: 20px;
+        
+
+        .access-header h1 {
+            font-size: 22px;
+        }
+
+        .access-section h3 {
+            font-size: 18px;
+        }
+
+        .permission-table thead th,
+        .permission-table tbody td {
+            padding: 10px 7px;
+            font-size: 12px;
+        }
+    }
+</style>

@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace LostAndFound.Models
 {
@@ -40,7 +41,11 @@ namespace LostAndFound.Models
         public ICollection<Tag>? Tags { get; set; }
 
         //هنا اضافة لصورة الغرض المفقود 
+
+    
         public string? ImageUrl { get; set; }
+
+      
 
 
 

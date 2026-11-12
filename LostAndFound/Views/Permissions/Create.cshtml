@@ -1,3 +1,136 @@
+
+<style>
+    body {
+        background: linear-gradient(135deg, #E8F3F0, #D4E9E3);
+        color: #244541;
+        font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+        line-height: 1.7;
+    }
+
+    h1 {
+        margin-top: 30px;
+        color: #214A43;
+        font-size: 2rem;
+        font-weight: 700;
+        text-align: center;
+    }
+
+    h4 {
+        margin-top: 15px;
+        color: #315B52;
+        font-size: 1.2rem;
+        font-weight: 600;
+        text-align: center;
+    }
+
+    hr {
+        max-width: 576px;
+        margin: 15px auto 25px;
+        border-color: #B8DCCF;
+        opacity: 0.8;
+    }
+
+    body > .row {
+        margin: 0 auto;
+        justify-content: center;
+    }
+
+    .row .col-md-4 {
+        width: 100%;
+        max-width: 576px;
+        padding: 30px;
+        background-color: #FFFFFF;
+        border: 1px solid #DDECE6;
+        border-radius: 18px;
+        box-shadow: 0 15px 40px rgba(15, 70, 60, 0.10);
+    }
+
+    .form-group {
+        margin-bottom: 22px;
+    }
+
+    .control-label {
+        display: block;
+        margin-bottom: 8px;
+        color: #315B52;
+        font-weight: 600;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 12px 14px;
+        color: #244541;
+        background-color: #F6FAF8;
+        border: 1px solid #D2E5DC;
+        border-radius: 10px;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .form-control:focus {
+        background-color: #FFFFFF;
+        border-color: #269685;
+        box-shadow: 0 0 0 0.2rem rgba(38, 150, 133, 0.15);
+        outline: none;
+    }
+
+    .text-danger {
+        display: block;
+        margin-top: 6px;
+        font-size: 0.9rem;
+    }
+
+    input[type="submit"].btn-primary {
+        width: 100%;
+        padding: 11px 20px;
+        color: #FFFFFF;
+        background-color: #269685;
+        border: 1px solid #269685;
+        border-radius: 10px;
+        font-weight: 700;
+        transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    input[type="submit"].btn-primary:hover {
+        background-color: #1B7F70;
+        border-color: #1B7F70;
+        transform: translateY(-2px);
+    }
+
+    body > div:not(.row) {
+        text-align: center;
+        margin: 20px 0 35px;
+    }
+
+    body a:not(.btn) {
+        color: #267D6E;
+        font-weight: 600;
+        text-decoration: none;
+        transition: color 0.2s ease;
+    }
+
+    body a:not(.btn):hover {
+        color: #1B594F;
+        text-decoration: underline;
+    }
+
+  
+        h1 {
+            margin-top: 20px;
+            font-size: 1.7rem;
+        }
+
+        .row .col-md-4 {
+            width: calc(100% - 30px);
+            padding: 22px 18px;
+            border-radius: 14px;
+        }
+    }
+</style>
+
+
+
+
+
 @model LostAndFound.Models.Permission
 
 @{

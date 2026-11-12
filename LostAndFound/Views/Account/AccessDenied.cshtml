@@ -1,13 +1,150 @@
-﻿@{
-    ViewData["Title"] = "AccessDenied";
+﻿
+@{
+ViewData["Title"] = "AccessDenied";
 }
 
-<div class="text-center mt-5">
+<div class="access-container">
+    <div class="access-card">
+    <div class="access-icon">!</div>
 
-    <h1 class="text-danger">Access Denied</h1>
+    <h1>Access Denied</h1>
 
-    <h4>You Do not have PerMissions To Access This Page </h4>
+    <p class="access-description">
+        You do not have permission to access this page.
+    </p>
 
-    <a asp-controller="Home" asp-action="Index" class="btn btn-primary">Go Home</a>
+    <a asp-controller="Home"
+       asp-action="Index"
+       class="access-button">
+        Go Home
+    </a>
+
+    <div class="access-footer">
+        LostAndFound
+    </div>
 
 </div>
+</div>
+
+
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        min-height: 100vh;
+        background: linear-gradient(135deg, #E8F3F0, #D4E9E3);
+        color: #244541;
+        font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+        line-height: 1.6;
+    }
+
+    /* توسيط المحتوى */
+    .access-container {
+        min-height: 85vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 30px 16px;
+    }
+
+    /* البطاقة الرئيسية */
+    .access-card {
+        width: 100%;
+        max-width: 430px;
+        padding: 40px 34px;
+        background: #FFFFFF;
+        border: 1px solid #DDECE6;
+        border-radius: 24px;
+        box-shadow: 0 15px 40px rgba(15, 70, 60, 0.10);
+        text-align: center;
+    }
+
+    /* أيقونة التنبيه */
+    .access-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 68px;
+        height: 68px;
+        margin: 0 auto 20px;
+        border-radius: 20px;
+        background: #FCEDEA;
+        color: #C96B5B;
+        font-size: 34px;
+        font-weight: 800;
+    }
+
+    /* العنوان */
+    .access-card h1 {
+        margin: 0 0 12px;
+        color: #214A43;
+        font-size: 28px;
+        font-weight: 750;
+    }
+
+    /* رسالة عدم السماح */
+    .access-description {
+        margin: 0 0 28px;
+        color: #78918B;
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 1.8;
+    }
+
+    /* زر الرجوع */
+    .access-button {
+        display: block;
+        width: 100%;
+        padding: 13px 16px;
+        background: #269685;
+        color: #FFFFFF;
+        border: none;
+        border-radius: 14px;
+        font-size: 15px;
+        font-weight: 700;
+        text-decoration: none;
+        box-shadow: 0 7px 18px rgba(38, 150, 133, 0.18);
+        transition: background-color 0.25s,
+                    transform 0.25s,
+                    box-shadow 0.25s;
+    }
+
+    .access-button:hover {
+        background: #1B7F70;
+        color: #FFFFFF;
+        transform: translateY(-2px);
+        box-shadow: 0 10px 22px rgba(38, 150, 133, 0.24);
+    }
+
+    .access-button:active {
+        transform: translateY(0);
+    }
+
+    /* التذييل */
+    .access-footer {
+        margin-top: 25px;
+        color: #91A69F;
+        font-size: 12px;
+        font-weight: 500;
+    }
+
+    /* الشاشات الصغيرة */
+  
+        .access-container {
+            padding: 20px 15px;
+        }
+
+        .access-card {
+            padding: 32px 22px;
+            border-radius: 21px;
+        }
+
+        .access-card h1 {
+            font-size: 25px;
+        }
+    }
+</style>

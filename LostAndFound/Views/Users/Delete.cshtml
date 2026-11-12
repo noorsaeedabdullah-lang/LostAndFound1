@@ -1,3 +1,124 @@
+<style>
+/* ===== Delete User Page ===== */
+
+/* العنوان الرئيسي */
+main[role="main"] > h1 {
+    color: #214A43;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+/* رسالة التأكيد */
+main[role="main"] > h3 {
+    color: #C96B5B;
+    font-size: 1.15rem;
+    margin-bottom: 24px;
+}
+
+/* بطاقة تفاصيل المستخدم */
+main[role="main"] > div:has(> dl) {
+    background-color: #FFFFFF;
+    border: 1px solid #DDECE6;
+    border-radius: 16px;
+    padding: 28px;
+    max-width: 750px;
+    box-shadow: 0 5px 18px rgba(36, 69, 65, 0.08);
+}
+
+/* عنوان نوع البيانات */
+main[role="main"] > div:has(> dl) h4 {
+    color: #214A43;
+    font-weight: 600;
+    margin-bottom: 16px;
+    overflow-wrap: anywhere;
+}
+
+/* الخط الفاصل */
+main[role="main"] > div:has(> dl) hr {
+    border-color: #DDECE6;
+    margin-bottom: 22px;
+}
+
+/* صفوف التفاصيل */
+main[role="main"] > div:has(> dl) dl.row {
+    background-color: #F6FAF8;
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin: 0 0 12px;
+}
+
+/* أسماء الحقول */
+main[role="main"] > div:has(> dl) dt {
+    color: #244541;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+/* قيم الحقول */
+main[role="main"] > div:has(> dl) dd {
+    color: #52716A;
+    margin-bottom: 0;
+    overflow-wrap: anywhere;
+}
+
+/* نموذج الحذف */
+main[role="main"] > div:has(> dl) form {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+/* زر الحذف */
+main[role="main"] > div:has(> dl) form input.btn-danger {
+    background-color: #C96B5B;
+    border-color: #C96B5B;
+    border-radius: 8px;
+    padding: 9px 24px;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+main[role="main"] > div:has(> dl) form input.btn-danger:hover {
+    background-color: #AD5143;
+    border-color: #AD5143;
+    transform: translateY(-1px);
+}
+
+/* رابط الرجوع */
+main[role="main"] > div:has(> dl) form a {
+    color: #269685;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+main[role="main"] > div:has(> dl) form a:hover {
+    color: #1B7F70;
+    text-decoration: underline;
+}
+
+/* الشاشات الصغيرة */
+
+    main[role="main"] > div:has(> dl) {
+        padding: 18px;
+    }
+
+    main[role="main"] > div:has(> dl) dl.row {
+        padding: 12px;
+    }
+
+    main[role="main"] > div:has(> dl) dt,
+    main[role="main"] > div:has(> dl) dd {
+        width: 100%;
+    }
+}
+
+
+</style>
+
+
 @model LostAndFound.Models.User
 
 @{

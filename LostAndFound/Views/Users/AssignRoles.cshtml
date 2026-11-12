@@ -1,4 +1,129 @@
-﻿@using LostAndFound.Security
+﻿<style>
+/* ===========================
+   Assign Roles Page
+=========================== */
+
+/* العنوان الرئيسي */
+main[role="main"] > h1 {
+    color: #214A43;
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 24px;
+}
+
+/* عنوان اسم المستخدم */
+main[role="main"] > h2 {
+    color: #244541;
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 22px;
+    overflow-wrap: anywhere;
+}
+
+/* بطاقة تعيين الأدوار */
+main[role="main"] > form[action*="AssignRoles"] {
+    max-width: 650px;
+    padding: 30px;
+    background-color: #FFFFFF;
+    border: 1px solid #DDECE6;
+    border-radius: 16px;
+    box-shadow: 0 6px 20px rgba(36, 69, 65, 0.08);
+}
+
+/* كل دور */
+main[role="main"] > form[action*="AssignRoles"] .form-check {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px !important;
+    padding: 14px 16px 14px 38px;
+    background-color: #F6FAF8;
+    border: 1px solid #E8F0EC;
+    border-radius: 10px;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+/* تأثير المرور على الدور */
+main[role="main"] > form[action*="AssignRoles"] .form-check:hover {
+    background-color: #E8F3F0;
+    border-color: #B8D9CF;
+}
+
+/* مربع الاختيار */
+main[role="main"] > form[action*="AssignRoles"] .form-check-input {
+    float: none;
+    flex-shrink: 0;
+    width: 19px;
+    height: 19px;
+    margin: 0;
+    border: 1px solid #A8C7BE;
+    cursor: pointer;
+}
+
+/* لون مربع الاختيار عند التحديد */
+main[role="main"] > form[action*="AssignRoles"] .form-check-input:checked {
+    background-color: #269685;
+    border-color: #269685;
+}
+
+/* تأثير التركيز على مربع الاختيار */
+main[role="main"] > form[action*="AssignRoles"] .form-check-input:focus {
+    border-color: #269685;
+    box-shadow: 0 0 0 3px rgba(38, 150, 133, 0.15);
+}
+
+/* اسم الدور */
+main[role="main"] > form[action*="AssignRoles"] .form-check-label {
+    flex: 1;
+    color: #244541;
+    font-weight: 600;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+}
+
+/* زر Save */
+main[role="main"] > form[action*="AssignRoles"] button[type="submit"] {
+    min-width: 130px;
+    margin-top: 12px;
+    padding: 11px 26px;
+    color: #FFFFFF;
+    background-color: #269685;
+    border: 1px solid #269685;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+/* تأثير المرور على زر Save */
+main[role="main"] > form[action*="AssignRoles"] button[type="submit"]:hover {
+    background-color: #1B7F70;
+    border-color: #1B7F70;
+    transform: translateY(-1px);
+}
+
+/* ===========================
+   Responsive Design
+=========================== */
+
+
+    main[role="main"] > form[action*="AssignRoles"] {
+        padding: 20px;
+    }
+
+    main[role="main"] > form[action*="AssignRoles"] .form-check {
+        padding: 12px 12px 12px 32px;
+    }
+
+    main[role="main"] > form[action*="AssignRoles"] button[type="submit"] {
+        width: 100%;
+    }
+}
+
+
+</style>
+
+
+@using LostAndFound.Security
 @model User
 @{
     ViewData["Title"] = "Assign Roles";

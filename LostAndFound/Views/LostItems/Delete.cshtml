@@ -1,4 +1,188 @@
-﻿@model LostAndFound.Models.LostItem
+﻿
+<style>
+    /* الخلفية والخط */
+    body {
+        background: linear-gradient(135deg, #E8F3F0, #D4E9E3);
+        color: #244541;
+        font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+        line-height: 1.7;
+    }
+
+    /* عنوان الصفحة */
+    h2.text-center {
+        margin: 35px 0 25px;
+        color: #214A43;
+        font-size: 28px;
+        font-weight: 800;
+    }
+
+    /* رسالة تأكيد الحذف */
+    .alert-danger {
+        width: calc(100% - 30px);
+        max-width: 750px;
+        margin: 0 auto 20px;
+        padding: 15px 20px;
+        border: 1px solid #F0C9C2;
+        border-radius: 14px;
+        background: #FFF1EE;
+        color: #AD5143;
+        font-size: 15px;
+        font-weight: 600;
+        text-align: center;
+    }
+
+    /* بطاقة تفاصيل الغرض */
+    .card.p-3 {
+        width: calc(100% - 30px);
+        max-width: 750px;
+        margin: 0 auto 22px;
+        padding: 30px !important;
+        border: 1px solid #DDECE6;
+        border-radius: 22px;
+        background: #FFFFFF;
+        box-shadow: 0 15px 40px rgba(15, 70, 60, 0.10);
+    }
+
+    /* تفاصيل الغرض */
+    .card.p-3 > p {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 0 0 12px;
+        padding: 12px 15px;
+        border: 1px solid #E3EEE8;
+        border-radius: 11px;
+        background: #F6FAF8;
+        color: #365D55;
+        font-size: 14px;
+        overflow-wrap: anywhere;
+    }
+
+    .card.p-3 > p strong {
+        min-width: 125px;
+        color: #214A43;
+        font-weight: 700;
+    }
+
+    /* قسم الصورة */
+    .card.p-3 > div.mb-3 {
+        margin: 8px 0 18px !important;
+        padding: 18px;
+        border: 1px solid #DDECE6;
+        border-radius: 14px;
+        background: #F6FAF8;
+        text-align: center;
+    }
+
+    .card.p-3 > div.mb-3 p {
+        margin-bottom: 14px;
+        color: #214A43;
+        font-weight: 700;
+    }
+
+    .card.p-3 img {
+        display: block;
+        width: 100%;
+        max-width: 350px;
+        height: 250px;
+        margin: 0 auto;
+        padding: 8px;
+        border: 1px solid #DDECE6;
+        border-radius: 14px;
+        background: #FFFFFF;
+        object-fit: contain;
+    }
+
+    /* نموذج الحذف */
+    .card.p-3 + form {
+        display: flex;
+        justify-content: center;
+        margin: 0 auto 12px;
+    }
+
+    /* زر الحذف */
+    .card.p-3 + form .btn-danger {
+        min-width: 160px;
+        padding: 12px 25px;
+        border: 1px solid #C96B5B;
+        border-radius: 12px;
+        background: #C96B5B;
+        color: #FFFFFF;
+        font-family: inherit;
+        font-size: 15px;
+        font-weight: 700;
+        transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .card.p-3 + form .btn-danger:hover {
+        border-color: #AD5143;
+        background: #AD5143;
+        transform: translateY(-2px);
+    }
+
+    /* زر العودة */
+    .card.p-3 ~ a.btn-secondary {
+        display: block;
+        width: fit-content;
+        margin: 15px auto 40px !important;
+        padding: 10px 22px;
+        border: 1px solid #C9DED6;
+        border-radius: 12px;
+        background: #FFFFFF;
+        color: #26796B;
+        font-size: 14px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .card.p-3 ~ a.btn-secondary:hover {
+        border-color: #269685;
+        background: #EAF6F1;
+        color: #1B7F70;
+    }
+
+    /* الشاشات الصغيرة */
+   
+        h2.text-center {
+            margin-top: 25px;
+            font-size: 23px;
+        }
+
+        .alert-danger {
+            padding: 12px;
+            font-size: 14px;
+        }
+
+        .card.p-3 {
+            padding: 18px !important;
+            border-radius: 18px;
+        }
+
+        .card.p-3 > p {
+            padding: 10px;
+        }
+
+        .card.p-3 > p strong {
+            min-width: 100%;
+        }
+
+        .card.p-3 img {
+            height: 200px;
+        }
+
+        .card.p-3 + form .btn-danger {
+            width: calc(100% - 30px);
+        }
+    }
+</style>
+
+
+
+
+
+
+@model LostAndFound.Models.LostItem
 @{
 
     ViewData["Title"] = "Delete Lost Item";
@@ -35,7 +219,7 @@
     <p><strong>Status:</strong> @Model.Status</p>
 </div>
 
-<form asp-action="DeleteConfirmed" method="post">
+<form asp-action="Delete" method="post">
     <input type="hidden" asp-for="Id" />
     <button type="submit" class="btn btn-danger">Delete</button>
 </form>

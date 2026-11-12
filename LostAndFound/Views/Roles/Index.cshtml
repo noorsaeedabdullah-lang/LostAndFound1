@@ -58,3 +58,172 @@
 }
     </tbody>
 </table>
+
+
+<style>
+/* ===========================
+   Roles Index Page
+=========================== */
+
+/* عنوان الصفحة */
+main[role="main"] > h1 {
+    color: #214A43;
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 24px;
+}
+
+/* حاوية Create New */
+main[role="main"] > p {
+    margin-bottom: 22px;
+}
+
+/* رابط Create New */
+main[role="main"] > p a {
+    display: inline-block;
+    padding: 11px 22px;
+    background-color: #269685;
+    color: #FFFFFF;
+    border: 1px solid #269685;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background-color 0.2s ease;
+}
+
+main[role="main"] > p a:hover {
+    background-color: #1B7F70;
+    border-color: #1B7F70;
+}
+
+/* حاوية الجدول */
+main[role="main"] > table.table {
+    width: 100%;
+    margin-top: 10px;
+    background-color: #FFFFFF;
+    border: 1px solid #DDECE6;
+    border-radius: 12px;
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(36, 69, 65, 0.07);
+}
+
+/* رأس الجدول */
+main[role="main"] > table.table thead {
+    background-color: #E8F3F0;
+}
+
+main[role="main"] > table.table thead th {
+    padding: 16px;
+    color: #214A43;
+    font-weight: 700;
+    border-bottom: 2px solid #DDECE6;
+    white-space: nowrap;
+}
+
+/* خلايا الجدول */
+main[role="main"] > table.table tbody td {
+    padding: 16px;
+    color: #244541;
+    vertical-align: middle;
+    border-bottom: 1px solid #E8F0EC;
+}
+
+/* إزالة الحد من آخر صف */
+main[role="main"] > table.table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* تأثير المرور على الصفوف */
+main[role="main"] > table.table tbody tr:hover {
+    background-color: #F6FAF8;
+}
+
+/* خلية الأزرار */
+main[role="main"] > table.table tbody td:last-child {
+    min-width: 280px;
+}
+
+/* تنسيق جميع روابط الإجراءات */
+main[role="main"] > table.table tbody td a {
+    display: inline-block;
+    margin: 3px 4px 3px 0;
+    padding: 7px 13px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* زر Edit */
+main[role="main"] > table.table tbody td a.btn-warning {
+    background-color: #F0C96A;
+    border-color: #F0C96A;
+    color: #493A12;
+}
+
+main[role="main"] > table.table tbody td a.btn-warning:hover {
+    background-color: #E2B84D;
+    border-color: #E2B84D;
+}
+
+/* زر Delete */
+main[role="main"] > table.table tbody td a.btn-danger {
+    background-color: #C96B5B;
+    border-color: #C96B5B;
+    color: #FFFFFF;
+}
+
+main[role="main"] > table.table tbody td a.btn-danger:hover {
+    background-color: #AD5143;
+    border-color: #AD5143;
+}
+
+/* رابط Details */
+main[role="main"] > table.table tbody td a:not(.btn) {
+    background-color: #E8F3F0;
+    border: 1px solid #DDECE6;
+    color: #214A43;
+}
+
+main[role="main"] > table.table tbody td a:not(.btn):hover {
+    background-color: #D4E9E3;
+    color: #1B7F70;
+}
+
+/* رابط Assign Permissions */
+main[role="main"] > table.table tbody td a[href*="AssignPermissions"] {
+    background-color: #269685;
+    border: 1px solid #269685;
+    color: #FFFFFF;
+}
+
+main[role="main"] > table.table tbody td a[href*="AssignPermissions"]:hover {
+    background-color: #1B7F70;
+    border-color: #1B7F70;
+}
+
+/* ===========================
+   Responsive Design
+=========================== */
+
+
+    main[role="main"] > table.table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    main[role="main"] > table.table thead th,
+    main[role="main"] > table.table tbody td {
+        padding: 12px;
+    }
+
+    main[role="main"] > table.table tbody td:last-child {
+        min-width: 280px;
+    }
+}
+
+</style>

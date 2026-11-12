@@ -30,3 +30,207 @@
 <div>
     <a asp-action="Index">Back to List</a>
 </div>
+<style>
+
+/* ========================================
+   صفحة Create Role
+   ======================================== */
+
+/* الخلفية والخط */
+body {
+    background: linear-gradient(135deg, #E8F3F0, #D4E9E3);
+    color: #244541;
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    line-height: 1.6;
+}
+
+/* عنوان الصفحة */
+main[role="main"] h1 {
+    margin: 30px 0 10px;
+    color: #214A43;
+    font-size: 30px;
+    font-weight: 800;
+    text-align: center;
+}
+
+/* عنوان Role */
+main[role="main"] h4 {
+    max-width: 600px;
+    margin: 0 auto 15px;
+    color: #26796B;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+/* الخط الفاصل */
+main[role="main"] hr {
+    max-width: 600px;
+    margin: 20px auto 25px;
+    border-color: #DDECE6;
+    opacity: 1;
+}
+
+/* بطاقة النموذج */
+main[role="main"] > .row {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 32px;
+    background: #FFFFFF;
+    border: 1px solid #DDECE6;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(15, 70, 60, 0.10);
+}
+
+/* عرض النموذج */
+main[role="main"] > .row > .col-md-4 {
+    width: 100%;
+    max-width: 100%;
+    padding: 0;
+}
+
+/* النموذج */
+main[role="main"] form {
+    width: 100%;
+}
+
+/* مجموعة الحقل */
+main[role="main"] .form-group {
+    margin-bottom: 24px;
+}
+
+/* عنوان الحقل */
+main[role="main"] .control-label {
+    display: block;
+    margin-bottom: 9px;
+    color: #365D55;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* حقل الإدخال */
+main[role="main"] .form-control {
+    width: 100%;
+    min-height: 46px;
+    padding: 11px 14px;
+    background: #F6FAF8;
+    color: #244541;
+    border: 1px solid #D9E8E2;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 14px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* عند الضغط على حقل الإدخال */
+main[role="main"] .form-control:focus {
+    background: #FFFFFF;
+    border-color: #269685;
+    box-shadow: 0 0 0 3px rgba(38, 150, 133, 0.15);
+    outline: none;
+}
+
+/* رسائل التحقق */
+main[role="main"] .text-danger {
+    display: block;
+    margin-top: 6px;
+    font-size: 13px;
+}
+
+/* زر Create */
+main[role="main"] input[type="submit"] {
+    min-width: 125px;
+    min-height: 44px;
+    padding: 10px 22px;
+    background: #269685;
+    color: #FFFFFF;
+    border: 1px solid #269685;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+/* تأثير المرور على زر Create */
+main[role="main"] input[type="submit"]:hover {
+    background: #1B7F70;
+    border-color: #1B7F70;
+}
+
+/* حاوية Back to List */
+main[role="main"] > div:has(> a[asp-action="Index"]) {
+    width: 100%;
+    max-width: 600px;
+    margin: 18px auto 30px;
+}
+
+/* زر Back to List */
+main[role="main"] > div:has(> a[asp-action="Index"]) a[asp-action="Index"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 125px;
+    min-height: 44px;
+    padding: 10px 20px;
+    background: #E3F1EB;
+    color: #214A43;
+    border: 1px solid #DDECE6;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* تأثير المرور على Back to List */
+main[role="main"] > div:has(> a[asp-action="Index"]) a[asp-action="Index"]:hover {
+    background: #D4E9E3;
+    color: #075E51;
+}
+
+/* التركيز بلوحة المفاتيح */
+main[role="main"] input[type="submit"]:focus-visible,
+main[role="main"] > div:has(> a[asp-action="Index"]) a[asp-action="Index"]:focus-visible {
+    outline: 3px solid rgba(38, 150, 133, 0.3);
+    outline-offset: 3px;
+}
+
+/* ========================================
+   الجوال
+   ======================================== */
+
+
+    main[role="main"] h4,
+    main[role="main"] hr {
+        margin-right: 15px;
+        margin-left: 15px;
+    }
+
+    main[role="main"] > .row {
+        width: auto;
+        margin: 20px 15px;
+        padding: 22px 18px;
+    }
+
+    main[role="main"] > div:has(> a[asp-action="Index"]) {
+        width: auto;
+        margin: 18px 15px 25px;
+    }
+
+    main[role="main"] input[type="submit"] {
+        width: 100%;
+    }
+}
+
+/* تقليل الحركة حسب إعدادات المستخدم */
+
+    main[role="main"] .form-control,
+    main[role="main"] input[type="submit"],
+    main[role="main"] > div:has(> a[asp-action="Index"]) a[asp-action="Index"] {
+        transition: none;
+    }
+}
+
+</style>

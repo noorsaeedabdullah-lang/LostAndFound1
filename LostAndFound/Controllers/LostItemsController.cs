@@ -24,16 +24,16 @@ public class LostItemsController : Controller
     private readonly IRepository<User> _userRepository;
     private readonly ImageService _imageService;
 
-    public LostItemsController(ILostItemRepository lostItemRepository , 
+    public LostItemsController(ILostItemRepository lostItemRepository,
                                IRepository<Category> categoryRepository,
-                               IRepository<Tag> tagRepository, 
+                               IRepository<Tag> tagRepository,
                                IRepository<User> userRepository,
                                ImageService imageService)
     {
-         _lostItemRepository = lostItemRepository;
-         _categoryRepository = categoryRepository; 
-         _tagRepository = tagRepository; 
-         _userRepository = userRepository;
+        _lostItemRepository = lostItemRepository;
+        _categoryRepository = categoryRepository;
+        _tagRepository = tagRepository;
+        _userRepository = userRepository;
         _imageService = imageService;
 
     }
@@ -150,22 +150,23 @@ public class LostItemsController : Controller
     public IActionResult Edit(int id)
     {
         var item = _lostItemRepository.GetWithTagsById(id);
-          
+
         if (item == null)
             return NotFound();
 
         LoadCategories();
         ViewBag.AllTags = _tagRepository.GetAll().ToList();
         ViewBag.AssignedTags = item.Tags?.Select(t => t.Id)
-                                         .ToList() ?? new List<int>() ;
+                                         .ToList() ?? new List<int>();
         return View(item);
     }
+
 
     // EDIT POST
     [Authorize(Policy = PermissionsNames.LostItemEdit)]
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public IActionResult Edit(int id, LostItem item, List<int> tagsIds)
+    public async Task<IActionResult> Edit(int id, LostItem item, List<int> tagsIds, IFormFile? image)
     {
         if (id != item.Id)
             return NotFound();
@@ -178,16 +179,48 @@ public class LostItemsController : Controller
             ViewBag.Users = _userRepository.GetAll().ToList();
             return View(item);
         }
-        bool updated = _lostItemRepository.UpdateWithTags(id, item, tagsIds);
 
-        if (!updated)
+        string? savedImageUrl = null;
+
+        try
         {
-            return NotFound();
+            // إذا تم رفع صورة جديدة
+            if (image != null && image.Length > 0)
+            {
+                savedImageUrl = await _imageService.SaveImageAsync(image);
+                item.ImageUrl = savedImageUrl; // هذا هو المطلوب لـ UpdateWithTags
+            }
+
+            bool updated = _lostItemRepository.UpdateWithTags(id, item, tagsIds);
+
+            if (!updated)
+                return NotFound();
+
+            return RedirectToAction(nameof(Index));
         }
+        catch (InvalidOperationException ex)
+        {
+            if (savedImageUrl != null)
+                _imageService.DeleteImage(savedImageUrl);
 
-        return RedirectToAction(nameof(Index));
+            ModelState.AddModelError("image", ex.Message);
 
+            LoadCategories();
+            ViewBag.AllTags = _tagRepository.GetAll().ToList();
+            ViewBag.AssignedTags = tagsIds ?? new List<int>();
+            ViewBag.Users = _userRepository.GetAll().ToList();
+
+            return View(item);
+        }
+        catch
+        {
+            if (savedImageUrl != null)
+                _imageService.DeleteImage(savedImageUrl);
+
+            throw;
+        }
     }
+
 
     // DELETE GET
     [Authorize(Policy = PermissionsNames.LostItemDelete)]
@@ -237,7 +270,7 @@ public class LostItemsController : Controller
         {
             return NotFound();
         }
-           
+
 
         return RedirectToAction(nameof(Details), new { id = result.Id });
     }
@@ -260,7 +293,7 @@ public class LostItemsController : Controller
         {
             return NotFound();
         }
-           
+
 
         ViewBag.AllTags = _tagRepository.GetAll().ToList();
         ViewBag.AssignedTags = item.Tags?.Select(t => t.Id).ToList() ?? new List<int>();

@@ -1,3 +1,150 @@
+
+<style>
+    body {
+        background: linear-gradient(135deg, #E8F3F0, #D4E9E3);
+        color: #244541;
+        font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+        line-height: 1.7;
+    }
+
+    h1 {
+        margin: 35px 0 10px;
+        color: #214A43;
+        font-size: 30px;
+        font-weight: 800;
+        text-align: center;
+    }
+
+    body > h4 {
+        margin: 0 0 12px;
+        color: #52756C;
+        font-size: 19px;
+        font-weight: 600;
+        text-align: center;
+    }
+
+    body > hr {
+        max-width: 600px;
+        margin: 15px auto 25px;
+        border-color: #C8DED6;
+        opacity: 1;
+    }
+
+    body > .row {
+        width: calc(100% - 30px);
+        max-width: 600px;
+        margin: 0 auto 20px;
+        padding: 30px;
+        background: #FFFFFF;
+        border: 1px solid #DDECE6;
+        border-radius: 22px;
+        box-shadow: 0 15px 40px rgba(15, 70, 60, 0.10);
+    }
+
+    body > .row > div {
+        width: 100%;
+        padding: 0;
+    }
+
+    .form-group {
+        margin-bottom: 22px;
+    }
+
+    .control-label {
+        display: block;
+        margin-bottom: 8px;
+        color: #214A43;
+        font-size: 15px;
+        font-weight: 700;
+    }
+
+    .form-control {
+        min-height: 48px;
+        padding: 11px 14px;
+        border: 1px solid #C9DED6;
+        border-radius: 12px;
+        background-color: #F8FBF9;
+        color: #244541;
+        font-size: 15px;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .form-control:focus {
+        border-color: #269685;
+        background-color: #FFFFFF;
+        box-shadow: 0 0 0 4px rgba(38, 150, 133, 0.13);
+        outline: none;
+    }
+
+    .text-danger {
+        display: block;
+        margin-top: 6px;
+        font-size: 13px;
+    }
+
+    .btn-primary {
+        min-width: 120px;
+        padding: 11px 25px;
+        border: 1px solid #269685;
+        border-radius: 12px;
+        background-color: #269685;
+        color: #FFFFFF;
+        font-size: 15px;
+        font-weight: 700;
+        transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-primary:hover {
+        border-color: #1B7F70;
+        background-color: #1B7F70;
+        color: #FFFFFF;
+        transform: translateY(-2px);
+    }
+
+    body > div:last-of-type {
+        margin: 0 auto 40px;
+        text-align: center;
+    }
+
+    body > div:last-of-type a {
+        display: inline-block;
+        padding: 9px 20px;
+        border: 1px solid #C9DED6;
+        border-radius: 12px;
+        background-color: #FFFFFF;
+        color: #26796B;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    body > div:last-of-type a:hover {
+        background-color: #E5F3EE;
+        color: #1B7F70;
+    }
+
+  
+        h1 {
+            margin-top: 25px;
+            font-size: 26px;
+        }
+
+        body > .row {
+            padding: 20px;
+        }
+
+        .btn-primary {
+            width: 100%;
+        }
+    }
+</style>
+
+
+
+
+
+
 @model LostAndFound.Models.Category
 
 @{

@@ -1,3 +1,150 @@
+<style>
+
+/* ===== Users Index Page ===== */
+
+/* العنوان الرئيسي */
+main[role="main"] > h1 {
+    color: #214A43;
+    font-weight: 700;
+    margin-bottom: 24px;
+}
+
+/* حاوية زر Create New */
+main[role="main"] > p:has(> a[href*="/Create"]) {
+    margin-bottom: 22px;
+}
+
+/* زر إنشاء مستخدم */
+main[role="main"] > p > a[href*="/Create"] {
+    display: inline-block;
+    background-color: #269685;
+    color: #FFFFFF;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 9px;
+    font-weight: 600;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+main[role="main"] > p > a[href*="/Create"]:hover {
+    background-color: #1B7F70;
+    transform: translateY(-1px);
+}
+
+/* حاوية الجدول */
+main[role="main"] > table.table {
+    width: 100%;
+    background-color: #FFFFFF;
+    border: 1px solid #DDECE6;
+    border-radius: 12px;
+    overflow: hidden;
+    border-collapse: separate;
+    border-spacing: 0;
+    box-shadow: 0 5px 18px rgba(36, 69, 65, 0.07);
+}
+
+/* رأس الجدول */
+main[role="main"] > table.table thead th {
+    background-color: #214A43;
+    color: #FFFFFF;
+    font-weight: 600;
+    padding: 15px 12px;
+    border-bottom: none;
+    white-space: nowrap;
+}
+
+/* خلايا الجدول */
+main[role="main"] > table.table tbody td {
+    color: #244541;
+    padding: 14px 12px;
+    vertical-align: middle;
+    border-bottom: 1px solid #DDECE6;
+}
+
+/* لون الصفوف بالتناوب */
+main[role="main"] > table.table tbody tr:nth-child(even) {
+    background-color: #F6FAF8;
+}
+
+/* تأثير المرور على الصف */
+main[role="main"] > table.table tbody tr:hover {
+    background-color: #E8F3F0;
+}
+
+/* إزالة الحد السفلي من آخر صف */
+main[role="main"] > table.table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* روابط الإجراءات */
+main[role="main"] > table.table tbody td:last-child a {
+    display: inline-block;
+    margin: 3px 4px;
+    padding: 6px 10px;
+    border-radius: 7px;
+    background-color: #E8F3F0;
+    color: #1B7F70;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* تأثير المرور على الروابط */
+main[role="main"] > table.table tbody td:last-child a:hover {
+    background-color: #269685;
+    color: #FFFFFF;
+}
+
+/* رابط الحذف */
+main[role="main"] > table.table tbody td:last-child a[href*="/Delete"] {
+    background-color: #FBECE9;
+    color: #AD5143;
+}
+
+main[role="main"] > table.table tbody td:last-child a[href*="/Delete"]:hover {
+    background-color: #C96B5B;
+    color: #FFFFFF;
+}
+
+/* رابط تعديل المستخدم */
+main[role="main"] > table.table tbody td:last-child a[href*="/Edit"] {
+    background-color: #FFF4D6;
+    color: #856515;
+}
+
+main[role="main"] > table.table tbody td:last-child a[href*="/Edit"]:hover {
+    background-color: #E2B84D;
+    color: #244541;
+}
+
+/* رابط إسناد الأدوار */
+main[role="main"] > table.table tbody td:last-child a[href*="/AssignRoles"] {
+    background-color: #D4E9E3;
+    color: #214A43;
+}
+
+main[role="main"] > table.table tbody td:last-child a[href*="/AssignRoles"]:hover {
+    background-color: #269685;
+    color: #FFFFFF;
+}
+
+/* عرض الجدول على الشاشات الصغيرة */
+
+    main[role="main"] {
+        overflow-x: auto;
+    }
+
+    main[role="main"] > table.table {
+        min-width: 850px;
+    }
+}
+
+</style>
+
+
+
 @using LostAndFound.Security
 @model IEnumerable<LostAndFound.Models.User>
 

@@ -1,4 +1,197 @@
-﻿@using LostAndFound.Security
+﻿
+<style>
+    body {
+        background: linear-gradient(135deg, #E8F3F0, #D4E9E3);
+        color: #244541;
+        font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+        line-height: 1.7;
+    }
+
+    h1.text-center {
+        color: #214A43;
+        font-weight: 700;
+        margin: 30px 0;
+    }
+
+    /* إطار الجدول */
+    body > .table {
+        width: calc(100% - 40px);
+        margin: 0 auto 25px;
+        background-color: #FFFFFF;
+        border: 1px solid #DDECE6;
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 15px 40px rgba(15, 70, 60, 0.10);
+    }
+
+    /* رأس الجدول */
+    .table thead th {
+        padding: 15px 12px;
+        background-color: #DDEFE7;
+        color: #214A43;
+        font-weight: 700;
+        text-align: center;
+        vertical-align: middle;
+        white-space: nowrap;
+        border-color: #C9E1D7;
+    }
+
+    /* خلايا الجدول */
+    .table tbody td {
+        padding: 12px;
+        color: #315B52;
+        text-align: center;
+        vertical-align: middle;
+        border-color: #E3F1EB;
+    }
+
+    .table tbody tr {
+        transition: background-color 0.2s ease;
+    }
+
+    .table tbody tr:nth-child(even) {
+        background-color: #F6FAF8;
+    }
+
+    .table tbody tr:hover {
+        background-color: #EAF5F0;
+    }
+
+    /* صور الأغراض */
+    .table tbody img {
+        width: 80px;
+        height: 80px;
+        object-fit: cover;
+        border: 2px solid #DDECE6;
+        border-radius: 10px;
+        background-color: #FFFFFF;
+    }
+
+    /* الأزرار */
+    .table .btn,
+    body > a.btn {
+        display: inline-block;
+        margin: 3px;
+        padding: 7px 12px;
+        border: none;
+        border-radius: 8px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .table .btn:hover,
+    body > a.btn:hover {
+        transform: translateY(-2px);
+    }
+
+    /* Edit */
+    .table .btn-warning {
+        color: #FFFFFF;
+        background-color: #269685;
+    }
+
+    .table .btn-warning:hover {
+        color: #FFFFFF;
+        background-color: #1B7F70;
+    }
+
+    /* Delete */
+    .table .btn-danger {
+        color: #FFFFFF;
+        background-color: #C75B5B;
+    }
+
+    .table .btn-danger:hover {
+        background-color: #AD4444;
+    }
+
+    /* Assign Tags */
+    .table .btn-primary {
+        color: #FFFFFF;
+        background-color: #527E9B;
+    }
+
+    .table .btn-primary:hover {
+        background-color: #3D6682;
+    }
+
+    /* Details */
+    .table .btn-info {
+        color: #FFFFFF;
+        background-color: #479A9A;
+    }
+
+    .table .btn-info:hover {
+        background-color: #347F7F;
+    }
+
+    /* Search */
+    .table .btn-secondary {
+        color: #FFFFFF;
+        background-color: #71877F;
+    }
+
+    .table .btn-secondary:hover {
+        background-color: #596E66;
+    }
+
+    /* Add Lost Item */
+    body > a.btn-success {
+        display: table;
+        margin: 0 20px 30px auto;
+        padding: 11px 22px;
+        color: #FFFFFF;
+        background-color: #269685;
+        border-radius: 10px;
+        font-weight: 700;
+    }
+
+    body > a.btn-success:hover {
+        color: #FFFFFF;
+        background-color: #1B7F70;
+    }
+
+    /* الشاشات الصغيرة */
+   
+        h1.text-center {
+            margin: 20px 0;
+            font-size: 1.7rem;
+        }
+
+        body {
+            overflow-x: auto;
+        }
+
+        body > .table {
+            width: calc(100% - 20px);
+            margin: 0 10px 20px;
+            font-size: 0.85rem;
+        }
+
+        .table thead th,
+        .table tbody td {
+            padding: 8px;
+        }
+
+        .table .btn {
+            margin: 2px;
+            padding: 6px 9px;
+            font-size: 0.8rem;
+        }
+
+        body > a.btn-success {
+            margin-right: 10px;
+        }
+    }
+</style>
+
+
+
+
+
+@using LostAndFound.Security
 @model List<LostAndFound.Models.LostItem>
 
 @{

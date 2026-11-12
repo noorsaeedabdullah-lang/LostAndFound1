@@ -1,3 +1,162 @@
+
+<style>
+    body {
+        background: linear-gradient(135deg, #E8F3F0, #D4E9E3);
+        color: #244541;
+        font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+        line-height: 1.7;
+    }
+
+    h1 {
+        margin: 35px 0 25px;
+        color: #214A43;
+        font-size: 30px;
+        font-weight: 800;
+        text-align: center;
+    }
+
+    /* حاوية زر الإضافة */
+    h1 + p {
+        max-width: 1000px;
+        margin: 0 auto 20px;
+        text-align: right;
+    }
+
+    h1 + p a {
+        display: inline-block;
+        padding: 10px 22px;
+        border: 1px solid #269685;
+        border-radius: 12px;
+        background: #269685;
+        color: #FFFFFF;
+        font-size: 14px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    h1 + p a:hover {
+        background: #1B7F70;
+        border-color: #1B7F70;
+        color: #FFFFFF;
+        transform: translateY(-2px);
+    }
+
+    /* تنسيق الجدول */
+    table.table {
+        width: calc(100% - 30px);
+        max-width: 1000px;
+        margin: 0 auto 40px;
+        overflow: hidden;
+        border: 1px solid #DDECE6;
+        border-radius: 18px;
+        border-collapse: separate;
+        border-spacing: 0;
+        background: #FFFFFF;
+        box-shadow: 0 15px 40px rgba(15, 70, 60, 0.10);
+    }
+
+    table.table thead th {
+        padding: 17px 20px;
+        border-bottom: 1px solid #DDECE6;
+        background: #E3F1EB;
+        color: #214A43;
+        font-size: 15px;
+        font-weight: 800;
+        text-align: center;
+        vertical-align: middle;
+        white-space: nowrap;
+    }
+
+    table.table tbody td {
+        padding: 16px 20px;
+        border-bottom: 1px solid #E8F1ED;
+        color: #365B52;
+        font-size: 14px;
+        text-align: center;
+        vertical-align: middle;
+    }
+
+    table.table tbody tr {
+        transition: background-color 0.2s ease;
+    }
+
+    table.table tbody tr:hover {
+        background-color: #F3F9F6;
+    }
+
+    table.table tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    /* روابط العمليات */
+    table.table tbody td a {
+        display: inline-block;
+        margin: 3px;
+        padding: 6px 13px;
+        border: 1px solid #C9E3D9;
+        border-radius: 9px;
+        background: #F3F9F6;
+        color: #26796B;
+        font-size: 13px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: all 0.2s ease;
+    }
+
+    table.table tbody td a:hover {
+        border-color: #269685;
+        background: #269685;
+        color: #FFFFFF;
+        transform: translateY(-1px);
+    }
+
+    /* رابط الحذف */
+    table.table tbody td a[asp-action="Delete"] {
+        color: #C96B5B;
+    }
+
+    table.table tbody td a[asp-action="Delete"]:hover {
+        background: #C96B5B;
+        border-color: #C96B5B;
+        color: #FFFFFF;
+    }
+
+    /* عرض مناسب للجوال */
+   
+        h1 {
+            margin-top: 25px;
+            font-size: 26px;
+        }
+
+        h1 + p {
+            padding: 0 15px;
+            text-align: center;
+        }
+
+        table.table {
+            width: calc(100% - 20px);
+            font-size: 12px;
+        }
+
+        table.table thead th,
+        table.table tbody td {
+            padding: 10px 7px;
+            font-size: 12px;
+        }
+
+        table.table tbody td a {
+            margin: 2px;
+            padding: 5px 8px;
+            font-size: 12px;
+        }
+    }
+</style>
+
+
+
+
+
 @using LostAndFound.Security
 @model IEnumerable<LostAndFound.Models.Category>
 

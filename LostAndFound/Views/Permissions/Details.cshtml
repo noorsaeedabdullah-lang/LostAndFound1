@@ -1,3 +1,120 @@
+
+<style>
+    body {
+        background: linear-gradient(135deg, #E8F3F0, #D4E9E3);
+        color: #244541;
+        font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+
+    h1 {
+        color: #214A43;
+        text-align: center;
+        font-weight: 700;
+        margin: 30px 0 10px;
+    }
+
+    h4 {
+        color: #214A43;
+        font-weight: 600;
+        margin-bottom: 15px;
+    }
+
+    body > div:has(dl.row) {
+        max-width: 576px;
+        margin: 25px auto 20px;
+        padding: 28px;
+        background: #FFFFFF;
+        border: 1px solid #DDECE6;
+        border-radius: 16px;
+        box-shadow: 0 15px 40px rgba(15, 70, 60, 0.10);
+    }
+
+    hr {
+        border: none;
+        border-top: 1px solid #DDECE6;
+        margin: 18px 0;
+    }
+
+    dl.row {
+        margin: 0;
+        padding: 15px;
+        background: #F6FAF8;
+        border: 1px solid #DDECE6;
+        border-radius: 10px;
+    }
+
+    dl.row dt {
+        color: #214A43;
+        font-weight: 700;
+        padding: 8px;
+    }
+
+    dl.row dd {
+        color: #244541;
+        padding: 8px;
+        overflow-wrap: anywhere;
+    }
+
+    body > div:has(dl.row) + div {
+        max-width: 576px;
+        margin: 0 auto 30px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    body > div:has(dl.row) + div a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 120px;
+        padding: 10px 20px;
+        border-radius: 9px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: 0.2s ease;
+    }
+
+    body > div:has(dl.row) + div a[asp-action="Edit"] {
+        background: #269685;
+        color: #FFFFFF;
+    }
+
+    body > div:has(dl.row) + div a[asp-action="Edit"]:hover {
+        background: #1B7F70;
+    }
+
+    body > div:has(dl.row) + div a[asp-action="Index"] {
+        background: #E3F1EB;
+        color: #214A43;
+        border: 1px solid #DDECE6;
+    }
+
+    body > div:has(dl.row) + div a[asp-action="Index"]:hover {
+        background: #D4E9E3;
+    }
+
+    @@media (max-width: 768px) {
+        body > div:has(dl.row) {
+            margin: 20px 15px;
+            padding: 20px;
+        }
+
+        body > div:has(dl.row) + div {
+            margin: 0 15px 25px;
+        }
+
+        dl.row dt,
+        dl.row dd {
+            padding: 6px;
+        }
+    }
+</style>
+
+
+
+
+
 @using LostAndFound.Security
 @model LostAndFound.Models.Permission
 
