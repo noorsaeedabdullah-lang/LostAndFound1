@@ -46,6 +46,7 @@ builder.Services.AddAuthorization(options =>
 });
 
 builder.Services.AddScoped<ImageService>();
+builder.Services.AddSingleton<PasswordService>();
 var app = builder.Build();
 
 

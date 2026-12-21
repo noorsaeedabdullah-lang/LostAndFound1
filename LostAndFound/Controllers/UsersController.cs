@@ -2,6 +2,7 @@ using LostAndFound.Models;
 using LostAndFound.Repositories.Base;
 using LostAndFound.Repositories.Users;
 using LostAndFound.Security;
+using LostAndFound.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -10,13 +11,16 @@ public class UsersController : Controller
 {
     private readonly IRepository<User> _userRepository;
     private readonly IUserRepository _specificUserRepository;
+    private readonly PasswordService _passwordService;
 
 public UsersController(
     IRepository<User> userRepository,
-    IUserRepository specificUserRepository)
+    IUserRepository specificUserRepository,
+    PasswordService passwordService)
     {
         _userRepository = userRepository;
         _specificUserRepository = specificUserRepository;
+        _passwordService = passwordService;
     }
 
     // GET: Users
@@ -63,6 +67,7 @@ public UsersController(
             return View(user);
         }
 
+        user.Password = _passwordService.Hash(user, user.Password);
         _userRepository.Add(user);
 
         return RedirectToAction(nameof(Index));
@@ -99,6 +104,9 @@ public UsersController(
             return NotFound();
         }
 
+        // password is optional on edit: leave it empty to keep the current one
+        ModelState.Remove(nameof(LostAndFound.Models.User.Password));
+
         if (!ModelState.IsValid)
         {
             return View(user);
@@ -114,7 +122,10 @@ public UsersController(
         existingUser.Name = user.Name;
         existingUser.Email = user.Email;
         existingUser.UserName = user.UserName;
-        existingUser.Password = user.Password;
+        if (!string.IsNullOrWhiteSpace(user.Password))
+        {
+            existingUser.Password = _passwordService.Hash(existingUser, user.Password);
+        }
 
         _userRepository.Update(existingUser);
 

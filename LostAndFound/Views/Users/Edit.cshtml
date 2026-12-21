@@ -149,7 +149,7 @@ main[role="main"] > div:has(> a[href*="/Index"]) a:hover {
             </div>
             <div class="form-group">
                 <label asp-for="Password" class="control-label"></label>
-                <input asp-for="Password" class="form-control" />
+                <input asp-for="Password" type="password" value="" class="form-control" placeholder="Leave empty to keep the current password" />
                 <span asp-validation-for="Password" class="text-danger"></span>
             </div>
             <div class="form-group">

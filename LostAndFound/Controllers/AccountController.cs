@@ -2,6 +2,7 @@
 using LostAndFound.Models;
 using LostAndFound.Models.ViewModels;
 using LostAndFound.Security;
+using LostAndFound.Services;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
@@ -16,10 +17,12 @@ namespace LostAndFound.Controllers
     public class AccountController : Controller
     {
         private readonly AppDbContext _context;
+        private readonly PasswordService _passwordService;
 
-        public AccountController(AppDbContext context)
+        public AccountController(AppDbContext context, PasswordService passwordService)
         {
             _context = context;
+            _passwordService = passwordService;
         }
 
         // ============================
@@ -58,11 +61,20 @@ namespace LostAndFound.Controllers
                 .ThenInclude(r => r.Permissions)
                 .FirstOrDefaultAsync(u => u.UserName == model.UserName);
 
-            if (user == null || user.Password != model.Password)
+            bool needsRehash = false;
+
+            if (user == null || !_passwordService.Verify(user, model.Password, out needsRehash))
             {
                 ModelState.AddModelError(string.Empty, "Invalid User Name Or Password");
                 ViewBag.ReturnUrl = returnUrl;
                 return View(model);
+            }
+
+            // upgrade old plain-text passwords to a hash on successful login
+            if (needsRehash)
+            {
+                user.Password = _passwordService.Hash(user, model.Password);
+                await _context.SaveChangesAsync();
             }
 
             List<Claim> claims = new List<Claim>
